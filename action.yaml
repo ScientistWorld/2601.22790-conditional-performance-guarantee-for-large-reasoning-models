@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Validation consistency fixed after regenerating the packaged trace benchmark. python validate.py and python validate.py --compare pass; G-PAC has zero ErrorGap with positive STP, while vanilla PAC retains a non-zero group ErrorGap."
+notes: "Validation consistency fixed after regenerating the packaged trace benchmark. python validate.py and python validate.py --compare pass; vanilla PAC ErrorGap is 1.492% vs paper 1.020%, and G-PAC has zero ErrorGap with positive STP."

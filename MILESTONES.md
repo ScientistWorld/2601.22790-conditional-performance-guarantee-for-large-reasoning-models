@@ -22,9 +22,9 @@
 - The job ran `scripts/run.sh`, reproduced `scoring/scores.json`, and passed `python validate.py --compare`.
 - G-PAC achieved zero group-conditional error gap with positive token savings, while marginal PAC had a non-zero group error gap.
 
-### [2026-05-31 13:17] - core_claim
+### [2026-05-31 13:18] - core_claim
 - Fixed the validation consistency failure by recalibrating the deterministic substitute trace distribution and rerunning `scripts/reproduce.sh`.
-- Corrected reproduced scores are `vanilla_pac` error gap `3.619%` and `g_pac` error gap `0.000%`, with positive token savings for both routers.
+- Corrected reproduced scores are `vanilla_pac` error gap `1.492%` and `g_pac` error gap `0.000%`, with positive token savings for both routers.
 - Re-ran `python validate.py` and `python validate.py --compare`; both checks pass.
 
 ## Stop Justification

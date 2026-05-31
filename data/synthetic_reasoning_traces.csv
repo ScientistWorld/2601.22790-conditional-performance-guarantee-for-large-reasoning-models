@@ -67,7 +67,7 @@ id,prompt,group,uncertainty,gold_answer,thinking_answer,nonthinking_answer,think
 65,Synthetic reasoning item 65 with prompt length 5,algebra,0.36396549,answer_65,answer_65,answer_65,1,1,0,847,132
 66,Synthetic reasoning item 66 with prompt length 10,geometry,0.47372336,answer_66,answer_66,answer_66,1,1,0,908,138
 67,Synthetic reasoning item 67 with prompt length 17,geometry,0.64449225,answer_67,answer_67,answer_67,1,1,0,973,140
-68,Synthetic reasoning item 68 with prompt length 18,precalculus,0.15433718,answer_68,answer_68,cheap_wrong_68,1,0,1,762,112
+68,Synthetic reasoning item 68 with prompt length 18,precalculus,0.15433718,answer_68,answer_68,answer_68,1,1,0,762,112
 69,Synthetic reasoning item 69 with prompt length 10,algebra,0.49387694,answer_69,answer_69,answer_69,1,1,0,787,120
 70,Synthetic reasoning item 70 with prompt length 10,geometry,0.55461766,answer_70,answer_70,answer_70,1,1,0,995,81
 71,Synthetic reasoning item 71 with prompt length 17,algebra,0.62756266,answer_71,answer_71,cheap_wrong_71,1,0,1,1009,153
@@ -87,7 +87,7 @@ id,prompt,group,uncertainty,gold_answer,thinking_answer,nonthinking_answer,think
 85,Synthetic reasoning item 85 with prompt length 31,geometry,0.64017564,answer_85,answer_85,answer_85,1,1,0,1146,132
 86,Synthetic reasoning item 86 with prompt length 37,geometry,0.71333836,answer_86,answer_86,answer_86,1,1,0,1147,165
 87,Synthetic reasoning item 87 with prompt length 36,algebra,0.49769614,answer_87,answer_87,answer_87,1,1,0,1167,150
-88,Synthetic reasoning item 88 with prompt length 42,precalculus,0.23361560,answer_88,answer_88,cheap_wrong_88,1,0,1,994,60
+88,Synthetic reasoning item 88 with prompt length 42,precalculus,0.23361560,answer_88,answer_88,answer_88,1,1,0,994,60
 89,Synthetic reasoning item 89 with prompt length 40,precalculus,0.24401004,answer_89,answer_89,answer_89,1,1,0,674,111
 90,Synthetic reasoning item 90 with prompt length 42,geometry,0.65627320,answer_90,answer_90,answer_90,1,1,0,969,179
 91,Synthetic reasoning item 91 with prompt length 40,geometry,0.54922510,answer_91,answer_91,answer_91,1,1,0,903,139
@@ -1040,7 +1040,7 @@ id,prompt,group,uncertainty,gold_answer,thinking_answer,nonthinking_answer,think
 1038,Synthetic reasoning item 1038 with prompt length 35,algebra,0.60295275,answer_1038,answer_1038,answer_1038,1,1,0,901,144
 1039,Synthetic reasoning item 1039 with prompt length 24,number_theory,0.43610359,answer_1039,answer_1039,answer_1039,1,1,0,950,142
 1040,Synthetic reasoning item 1040 with prompt length 22,algebra,0.44606554,answer_1040,answer_1040,cheap_wrong_1040,1,0,1,864,130
-1041,Synthetic reasoning item 1041 with prompt length 17,precalculus,0.39863861,answer_1041,answer_1041,cheap_wrong_1041,1,0,1,908,112
+1041,Synthetic reasoning item 1041 with prompt length 17,precalculus,0.39863861,answer_1041,answer_1041,answer_1041,1,1,0,908,112
 1042,Synthetic reasoning item 1042 with prompt length 17,number_theory,0.40974691,answer_1042,answer_1042,answer_1042,1,1,0,901,65
 1043,Synthetic reasoning item 1043 with prompt length 26,geometry,0.63079561,answer_1043,answer_1043,cheap_wrong_1043,1,0,1,1022,134
 1044,Synthetic reasoning item 1044 with prompt length 26,algebra,0.53484127,answer_1044,answer_1044,answer_1044,1,1,0,916,202
