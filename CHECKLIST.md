@@ -36,3 +36,4 @@
 ## Milestones
 - [x] `method_runs` - executes end-to-end without errors
 - [x] `core_claim` - compute job confirms the central claim on the packaged benchmark
+- [x] `core_claim_plus` - compute job confirms known-group G-PAC and learned-group C-PAC on the packaged benchmark

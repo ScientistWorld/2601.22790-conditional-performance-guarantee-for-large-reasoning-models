@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -15,5 +15,10 @@
 - Fixed threshold search to include `u = 1.0` and made evaluation recompute C-PAC learned groups from calibration centers.
 - Local `bash scripts/reproduce.sh && python validate.py --compare` passes; scheduler validation is pending before restoring a higher milestone.
 
+### [2026-05-31 13:36] - core_claim_plus
+- Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py --compare` inside the packaged container with exit code 0.
+- Restored `core_claim_plus`: the packaged benchmark validates both the known-group G-PAC claim and the learned-group C-PAC extension.
+- Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

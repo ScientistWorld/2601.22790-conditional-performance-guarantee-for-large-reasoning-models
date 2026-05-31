@@ -4,7 +4,7 @@
 
 Implemented the paper's marginal PAC baseline, G-PAC known-group calibration, and C-PAC learned uncertainty-group calibration with CLT upper confidence bounds, per-group threshold selection, and routing. The evaluator is separated from `method/` and reads only routing artifacts.
 
-Compute job `c0937c6d-edf` reproduced the run inside the container and exited successfully.
+Compute jobs `c0937c6d-edf` and `8f18092a-02b` reproduced the run inside the container and exited successfully.
 
 ## Results
 
@@ -16,9 +16,15 @@ Local audited run on the deterministic synthetic trace benchmark after fixing th
 
 This supports the core claim and the learned-group extension on the packaged substitute benchmark: group-aware calibration removes the group risk violation while retaining positive token savings.
 
+Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py --compare` after the continuation audit fixes. It exited 0 and reproduced the same scores:
+
+- `vanilla_pac`: `error_pct = 3.989`, `error_gap_pct = 0.785`, `saved_token_pct = 38.617`
+- `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
+- `c_pac`: `error_pct = 3.061`, `error_gap_pct = 0.000`, `saved_token_pct = 28.256`
+
 ## Remaining
 
-Higher milestones would require real LLM trace datasets or additional paper tables. The known-group and learned-group claims are reproduced and packaged on the substitute trace benchmark.
+Higher milestones would require real LLM trace datasets or additional paper tables. The known-group and learned-group claims are reproduced and packaged on the substitute trace benchmark, so the final milestone is `core_claim_plus`.
 
 ## Issues
 
