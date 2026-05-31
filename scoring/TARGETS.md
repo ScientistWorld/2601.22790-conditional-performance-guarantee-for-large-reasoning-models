@@ -3,9 +3,8 @@
 ## Primary: synthetic_known_groups
 
 Tests whether a routing system can keep every predefined reasoning group under the tolerated incremental loss.
-For learned-partition methods such as C-PAC, the same metric is computed on
-the learned routing clusters because that is the conditional guarantee claimed
-for unknown groups.
+For methods that report learned routing groups, the same metric is computed on
+the learned groups because that is the conditional target for unknown groups.
 
 - **Metric**: `error_gap_pct` (lower is better; zero means no group exceeds tolerance)
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`

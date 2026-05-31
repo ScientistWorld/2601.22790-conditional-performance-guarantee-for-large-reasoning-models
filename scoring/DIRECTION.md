@@ -10,7 +10,7 @@ Work must stay within calibrated risk-controlled routing for paired strong/cheap
 
 ## Approach Scope
 
-Allowed work includes alternative valid upper confidence bounds, better grouping of uncertainty traces, refined threshold search, or improved calibration sample usage. The output must still be a routing policy over the provided paired traces.
+Allowed work includes alternative statistically valid risk estimates, better grouping of uncertainty traces, refined routing decision rules, or improved use of the visible calibration data. The output must still be a routing policy over the provided paired traces.
 
 ## Out of Bounds
 

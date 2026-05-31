@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate PAC routing artifacts without importing method code."""
+"""Evaluate routing artifacts without importing candidate method code."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 
-METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
+PUBLIC_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
 
 
 def read_trace_table(path: Path) -> dict[int, dict]:
@@ -30,9 +30,22 @@ def read_trace_table(path: Path) -> dict[int, dict]:
 
 def cluster_label(value: float, centers: list[float]) -> str:
     if not centers:
-        raise ValueError("C-PAC artifact is missing cluster centers")
+        raise ValueError("learned-group artifact is missing cluster centers")
     idx = min(range(len(centers)), key=lambda i: abs(value - centers[i]))
     return f"cluster_{idx}"
+
+
+def public_method_name(raw_name: str) -> str:
+    return PUBLIC_METHOD_NAMES.get(raw_name, raw_name)
+
+
+def routing_group(trial: dict, trace: dict, args: argparse.Namespace, path: Path) -> str:
+    centers = trial.get("calibration", {}).get("centers")
+    if centers is not None:
+        if len(centers) != args.clusters:
+            raise ValueError(f"{path}: expected {args.clusters} learned-group centers, got {len(centers)}")
+        return cluster_label(trace["uncertainty"], centers)
+    return trace["group"]
 
 
 def stp(route: dict, trace: dict) -> float:
@@ -56,6 +69,7 @@ def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namesp
     trial_errors = []
     trial_stp = []
     group_errors: dict[str, list[float]] = defaultdict(list)
+    group_savings: dict[str, list[float]] = defaultdict(list)
     all_ids = sorted(traces)
 
     for trial in artifact["trials"]:
@@ -81,30 +95,26 @@ def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namesp
             loss = trace["incremental_loss"] if route["used_model"] == "nonthinking" else 0.0
             losses.append(loss)
             savings.append(stp(route, trace))
-            # Known-group G-PAC is guaranteed on dataset groups. C-PAC learns an
-            # uncertainty partition, so its conditional-risk target is the
-            # learned routing group rather than the unavailable original label.
-            if artifact["method"] == "c_pac":
-                centers = trial["calibration"].get("centers", [])
-                if len(centers) != args.clusters:
-                    raise ValueError(f"{path}: expected {args.clusters} C-PAC centers, got {len(centers)}")
-                group = cluster_label(trace["uncertainty"], centers)
-            else:
-                group = trace["group"]
-            by_group[group].append({"loss": loss})
+            group = routing_group(trial, trace, args, path)
+            by_group[group].append({"loss": loss, "saved": stp(route, trace)})
         trial_errors.append(100.0 * sum(losses) / len(losses))
         trial_stp.append(sum(savings) / len(savings))
         for group, items in by_group.items():
             group_errors[group].append(sum(r["loss"] for r in items) / len(items))
+            group_savings[group].append(sum(r["saved"] for r in items) / len(items))
 
     mean_group_errors = {g: sum(vals) / len(vals) for g, vals in group_errors.items()}
+    mean_group_savings = {g: sum(vals) / len(vals) for g, vals in group_savings.items()}
     error_gap = sum(max(0.0, value - epsilon) for value in mean_group_errors.values())
     result = {
         "error_pct": sum(trial_errors) / len(trial_errors),
+        "balanced_error_pct": 100.0 * sum(mean_group_errors.values()) / len(mean_group_errors),
+        "worst_group_error_pct": 100.0 * max(mean_group_errors.values()),
         "error_gap_pct": 100.0 * error_gap,
         "saved_token_pct": sum(trial_stp) / len(trial_stp),
+        "min_group_saved_token_pct": min(mean_group_savings.values()),
     }
-    return artifact["experiment"], METHOD_NAMES[artifact["method"]], result
+    return artifact["experiment"], public_method_name(artifact["method"]), result
 
 
 def main() -> None:

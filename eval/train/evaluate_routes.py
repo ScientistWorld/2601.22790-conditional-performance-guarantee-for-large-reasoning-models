@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate the visible train slice of PAC routing artifacts.
+"""Evaluate the visible train slice of routing artifacts.
 
 This scorer is method-agnostic: it reads route artifacts from disk, verifies
 that each artifact covers the full held-out routing pool for every trial, then
@@ -19,7 +19,7 @@ from pathlib import Path
 
 SLICE = "train"
 SLICE_FRACTION = 0.4
-KNOWN_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
+PUBLIC_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
 
 
 def read_trace_table(path: Path) -> dict[int, dict]:
@@ -37,12 +37,12 @@ def read_trace_table(path: Path) -> dict[int, dict]:
 
 
 def public_method_name(raw_name: str) -> str:
-    return KNOWN_METHOD_NAMES.get(raw_name, raw_name)
+    return PUBLIC_METHOD_NAMES.get(raw_name, raw_name)
 
 
 def cluster_label(value: float, centers: list[float]) -> str:
     if not centers:
-        raise ValueError("C-PAC artifact is missing cluster centers")
+        raise ValueError("learned-group artifact is missing cluster centers")
     idx = min(range(len(centers)), key=lambda i: abs(value - centers[i]))
     return f"cluster_{idx}"
 
@@ -69,11 +69,10 @@ def ids_for_slice(all_ids: set[int], trial: int, split_seed: int) -> set[int]:
 
 
 def routing_group(artifact: dict, trial: dict, trace: dict, args: argparse.Namespace) -> str:
-    method = artifact["method"]
-    if method == "c_pac":
-        centers = trial["calibration"].get("centers", [])
+    centers = trial.get("calibration", {}).get("centers")
+    if centers is not None:
         if len(centers) != args.clusters:
-            raise ValueError(f"expected {args.clusters} C-PAC centers, got {len(centers)}")
+            raise ValueError(f"expected {args.clusters} learned-group centers, got {len(centers)}")
         return cluster_label(trace["uncertainty"], centers)
     return trace["group"]
 

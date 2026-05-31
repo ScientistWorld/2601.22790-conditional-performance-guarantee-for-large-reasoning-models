@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged reproduction passed scheduler validation: PAC baseline retains a conditional error gap, while G-PAC and C-PAC reach zero measured gap with positive token savings on the reproducible trace benchmark."
+notes: "Final verification passed; docs are method-agnostic, evaluator is reusable, and scoring now reports all nonzero-coefficient metrics. Limitation: synthetic trace benchmark."

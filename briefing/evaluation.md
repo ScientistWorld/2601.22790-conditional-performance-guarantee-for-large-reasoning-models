@@ -10,10 +10,8 @@
 
 ## Baselines and Targets
 
-The main baseline is marginal PAC routing, which calibrates one threshold for the whole population. The target behavior is group-conditional risk control with comparable token savings.
-
-The paper reports, for Qwen models on MATH-500 with logits-based uncertainty at `epsilon = 0.05`, marginal PAC `ErrorGap = 1.02%` and `STP = 56.86%`, while G-PAC reaches `ErrorGap = 0.00%` with `STP = 43.44%`.
+The reference baseline is a population-level router that uses one calibrated decision rule for all examples. The target behavior is low group-conditional risk violation with meaningful token savings, so a method should not improve `error_gap_pct` merely by routing every example to the strong answerer.
 
 ## Evaluation Protocol
 
-Use a fixed calibration/test split size, seed, cluster count, and risk tolerance over repeated trials. Evaluation reads routing artifacts produced by the candidate method, verifies that each trial covers exactly the deterministic held-out split, joins routes by `id` to the immutable trace table in `data/`, recomputes C-PAC cluster labels from the reported calibration centers, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate thresholds or import the candidate method.
+Use a fixed calibration/test split size, seed, learned-group count, and risk tolerance over repeated trials. Evaluation reads routing artifacts produced by the candidate method, verifies that each trial covers exactly the deterministic held-out split, joins routes by `id` to the immutable trace table in `data/`, recomputes learned routing groups from reported calibration centers when present, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate thresholds or import the candidate method.

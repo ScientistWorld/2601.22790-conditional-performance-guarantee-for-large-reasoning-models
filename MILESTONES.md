@@ -20,5 +20,10 @@
 - Restored `core_claim_plus`: the packaged benchmark validates both the known-group G-PAC claim and the learned-group C-PAC extension.
 - Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
 
+### [2026-05-31 13:56] - core_claim_plus
+- Final verification confirmed `python validate.py --compare` passes after documentation and evaluator hardening.
+- Removed method-name leakage from strict method-agnostic documentation and made learned-group evaluation depend on artifact structure instead of a specific method name.
+- Updated the standalone evaluator to report all nonzero-coefficient metrics in `scoring/scores.json`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
