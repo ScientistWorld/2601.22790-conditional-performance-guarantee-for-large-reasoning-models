@@ -1,5 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Disjoint artifact-rescoring split; 18 train metrics and 18 test metrics across 3 methods. Train/test gaps are modest: proposed methods keep error_gap_pct at 0.0 on both slices, vanilla_pac rises from 0.667 train to 1.489 test; no missing/null metrics or byte-identical slice failure."
+milestone: core_claim
+notes: "Run the actual PAC/G-PAC/C-PAC reproduction end-to-end, validate scores.json, then refresh train/test split scores."
