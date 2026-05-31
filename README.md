@@ -228,6 +228,32 @@ Use a fixed calibration/test split size, seed, cluster count, and risk tolerance
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 13:29] - core_claim
+- Verified the packaged reproduction with `bash scripts/reproduce.sh` and `python validate.py --compare`.
+- Hardened evaluation to score immutable trace data by route ID instead of trusting method-authored losses or token counts.
+- Updated C-PAC to use disjoint uncertainty clustering and threshold calibration, matching the exact learned-group guarantee.
+
+### [2026-05-31 13:32] - core_claim
+- Audited continuation state and found the method implements the paper's PAC, G-PAC, and C-PAC calibration steps.
+- Fixed evaluation to use a fixed tolerance and verify exact deterministic held-out route IDs per trial.
+- Fixed threshold search to include `u = 1.0` and made evaluation recompute C-PAC learned groups from calibration centers.
+- Local `bash scripts/reproduce.sh && python validate.py --compare` passes; scheduler validation is pending before restoring a higher milestone.
+
+### [2026-05-31 13:36] - core_claim_plus
+- Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py --compare` inside the packaged container with exit code 0.
+- Restored `core_claim_plus`: the packaged benchmark validates both the known-group G-PAC claim and the learned-group C-PAC extension.
+- Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
+
+</details>
+
 
 ---
 
@@ -236,4 +262,4 @@ Use a fixed calibration/test split size, seed, cluster count, and risk tolerance
 **Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
