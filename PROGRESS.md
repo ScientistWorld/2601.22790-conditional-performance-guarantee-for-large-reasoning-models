@@ -23,11 +23,11 @@ Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py 
 - `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
 - `c_pac`: `error_pct = 3.061`, `error_gap_pct = 0.000`, `saved_token_pct = 28.256`
 
-Local continuation run added the paper's joint learned-partition C-PAC variant and reran `bash scripts/reproduce.sh`, `python validate.py --compare`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh`. The new `c_pac_joint` route reaches `error_pct = 3.079`, `error_gap_pct = 0.000`, and `saved_token_pct = 29.638` on the packaged benchmark. Scheduler validation is pending before claiming a higher milestone.
+Local continuation run added the paper's joint learned-partition C-PAC variant and reran `bash scripts/reproduce.sh`, `python validate.py --compare`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh`. The new `c_pac_joint` route reaches `error_pct = 3.079`, `error_gap_pct = 0.000`, and `saved_token_pct = 29.638` on the packaged benchmark. Compute job `1f676a35-f19` then validated the full `scripts/run.sh` pipeline in the packaged container with exit code 0.
 
 ## Remaining
 
-Higher milestones would require real LLM trace datasets or additional paper tables. The known-group and learned-group claims are reproduced and packaged on the substitute trace benchmark, so the final milestone is `core_claim_plus`.
+Higher milestones would require real LLM trace datasets or broader paper-table coverage. The known-group, split learned-group, and joint learned-group claims are reproduced and packaged on the substitute trace benchmark, so the final milestone remains `core_claim_plus`.
 
 ## Issues
 

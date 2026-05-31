@@ -1,7 +1,8 @@
 {
   "experiments": {
     "synthetic_known_groups": {
-      "description": "Core group-conditional routing claim, aligned with the paper's Qwen MATH-500 logits setting and the split/joint C-PAC learned-group variants, but evaluated on reproducible synthetic reasoning traces.",
+      "description": "Core group-conditional routing claim, aligned with the paper's Qwen MATH-500 logits setting and learned-group variants, but evaluated on reproducible synthetic reasoning traces.",
+      "notes": "Paper-reported values are included for Error, ErrorGap, and STP. Balanced group error, worst-group error, and minimum group token savings are additional gym metrics computed from reproduced artifacts to discourage hiding risk or savings in particular groups; the paper does not report reference values for them.",
       "weight": 1.0,
       "primary_metric": "error_gap_pct",
       "metrics": {

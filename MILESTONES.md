@@ -28,7 +28,12 @@
 ### [2026-05-31 14:12] - core_claim_plus
 - Added the paper's joint learned-partition C-PAC variant as `c_pac_joint`, while keeping disjoint C-PAC as `c_pac`.
 - Local `bash scripts/reproduce.sh && python validate.py --compare && bash scripts/evaluate_train.sh && bash scripts/evaluate_test.sh` passes with `c_pac_joint` reaching zero measured conditional error gap.
-- Scheduler validation is pending before claiming `secondary_claims`.
+- Compute job `1f676a35-f19` reran `scripts/run.sh` inside the packaged container with exit code 0, validating the joint learned-partition variant in the full scoring pipeline.
+
+### [2026-05-31 14:06] - core_claim_plus
+- Final verification confirmed `python validate.py --compare`, `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh` all pass.
+- Tightened method-agnostic experiment and evaluation wording, and documented which reference metrics are paper-reported versus gym-hardening metrics.
+- Kept milestone at `core_claim_plus` because the benchmark remains a deterministic synthetic trace substitute for unavailable original LLM traces.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
