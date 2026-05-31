@@ -5,9 +5,36 @@
       "weight": 1.0,
       "primary_metric": "error_gap_pct",
       "metrics": {
-        "error_pct": {"higher_is_better": false, "coefficient": -0.5},
-        "error_gap_pct": {"higher_is_better": false, "coefficient": -1.0},
-        "saved_token_pct": {"higher_is_better": true, "coefficient": 0.4}
+        "error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Overall incremental error introduced by routing to the non-thinking model."
+        },
+        "balanced_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean per-group incremental error, which reduces the reward for hiding failures in small groups."
+        },
+        "worst_group_error_pct": {
+          "higher_is_better": false,
+          "coefficient": -0.6,
+          "description": "Largest per-group incremental error, used to catch concentrated conditional-risk failures."
+        },
+        "error_gap_pct": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Total excess conditional risk above the tolerated group error threshold."
+        },
+        "saved_token_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.35,
+          "description": "Average token savings from routing instead of always using the thinking model."
+        },
+        "min_group_saved_token_pct": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "Lowest token savings among evaluated groups, discouraging methods that save tokens only on one easy subgroup."
+        }
       },
       "results": {
         "vanilla_pac": {"type": "baseline", "error_pct": 3.08, "error_gap_pct": 1.02, "saved_token_pct": 56.86},

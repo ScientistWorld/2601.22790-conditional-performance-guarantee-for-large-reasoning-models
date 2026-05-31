@@ -3,7 +3,7 @@
 
 This scorer is method-agnostic: it reads route artifacts from disk, verifies
 that each artifact covers the full held-out routing pool for every trial, then
-scores a deterministic half of those routed examples. It does not import from
+scores a deterministic visible subset of those routed examples. It does not import from
 method/ or from eval/test/.
 """
 
@@ -18,6 +18,7 @@ from pathlib import Path
 
 
 SLICE = "train"
+SLICE_FRACTION = 0.4
 KNOWN_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
 
 
@@ -63,8 +64,8 @@ def expected_test_ids(all_ids: list[int], cal_size: int, seed: int, trial: int) 
 def ids_for_slice(all_ids: set[int], trial: int, split_seed: int) -> set[int]:
     ordered = sorted(all_ids)
     random.Random(split_seed + trial).shuffle(ordered)
-    midpoint = len(ordered) // 2
-    return set(ordered[:midpoint])
+    slice_size = max(1, int(len(ordered) * SLICE_FRACTION))
+    return set(ordered[:slice_size])
 
 
 def routing_group(artifact: dict, trial: dict, trace: dict, args: argparse.Namespace) -> str:
@@ -84,6 +85,7 @@ def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namesp
     trial_errors = []
     trial_stp = []
     group_errors: dict[str, list[float]] = defaultdict(list)
+    group_savings: dict[str, list[float]] = defaultdict(list)
     all_ids = sorted(traces)
 
     for trial in artifact["trials"]:
@@ -112,9 +114,10 @@ def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namesp
                 raise ValueError(f"{path}: invalid used_model={route['used_model']!r}")
             loss = trace["incremental_loss"] if route["used_model"] == "nonthinking" else 0.0
             losses.append(loss)
-            savings.append(stp(route, trace))
+            saved = stp(route, trace)
+            savings.append(saved)
             group = routing_group(artifact, trial, trace, args)
-            by_group[group].append({"loss": loss})
+            by_group[group].append({"loss": loss, "saved": saved})
 
         if not losses:
             raise ValueError(f"{path}: no routes selected for {SLICE} trial {trial['trial']}")
@@ -122,13 +125,18 @@ def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namesp
         trial_stp.append(sum(savings) / len(savings))
         for group, items in by_group.items():
             group_errors[group].append(sum(r["loss"] for r in items) / len(items))
+            group_savings[group].append(sum(r["saved"] for r in items) / len(items))
 
     mean_group_errors = {g: sum(vals) / len(vals) for g, vals in group_errors.items()}
+    mean_group_savings = {g: sum(vals) / len(vals) for g, vals in group_savings.items()}
     error_gap = sum(max(0.0, value - args.epsilon) for value in mean_group_errors.values())
     result = {
         "error_pct": sum(trial_errors) / len(trial_errors),
+        "balanced_error_pct": 100.0 * sum(mean_group_errors.values()) / len(mean_group_errors),
+        "worst_group_error_pct": 100.0 * max(mean_group_errors.values()),
         "error_gap_pct": 100.0 * error_gap,
         "saved_token_pct": sum(trial_stp) / len(trial_stp),
+        "min_group_saved_token_pct": min(mean_group_savings.values()),
     }
     return artifact["experiment"], public_method_name(artifact["method"]), result
 
