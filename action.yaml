@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU test job after audit fix: rerun deterministic G-PAC trace benchmark with sampled importance UCB, evaluate artifacts, and validate scores. Expected result: G-PAC zero ErrorGap with positive STP while vanilla PAC has non-zero ErrorGap."
+milestone: core_claim
+notes: "Compute job c0937c6d-edf passed validation. G-PAC reached zero group ErrorGap with positive STP on the packaged trace benchmark, while vanilla PAC retained a non-zero group ErrorGap."

@@ -35,4 +35,4 @@
 
 ## Milestones
 - [x] `method_runs` - executes end-to-end without errors
-- [ ] `core_claim` - pending compute job confirmation
+- [x] `core_claim` - compute job confirms the central claim on the packaged benchmark

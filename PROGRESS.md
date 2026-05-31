@@ -4,6 +4,8 @@
 
 Implemented the paper's marginal PAC baseline and G-PAC known-group calibration with CLT upper confidence bounds, per-group threshold selection, and routing. The evaluator is separated from `method/` and reads only routing artifacts.
 
+Compute job `c0937c6d-edf` reproduced the run inside the container and exited successfully.
+
 ## Results
 
 Local audited run on the deterministic synthetic trace benchmark after fixing the importance-sampling UCB estimator:
@@ -15,7 +17,7 @@ This supports the core claim on the packaged substitute benchmark: group-aware c
 
 ## Remaining
 
-Submit the CPU job to reproduce the audited local run inside the compute container. Higher milestones would require adding C-PAC learned-group coverage and real LLM trace datasets.
+Higher milestones would require adding C-PAC learned-group coverage and real LLM trace datasets. The core known-group claim is reproduced and packaged.
 
 ## Issues
 

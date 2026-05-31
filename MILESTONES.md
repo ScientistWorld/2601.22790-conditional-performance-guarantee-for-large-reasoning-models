@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,6 +16,11 @@
 ### [2026-05-31 13:25] - method_runs
 - Audited the implementation and fixed the UCB estimator to use the paper's sampled importance variables with Bernoulli query indicators.
 - Re-ran the local benchmark; G-PAC achieves zero group error gap while marginal PAC has a non-zero group violation.
+
+### [2026-05-31 13:35] - core_claim
+- Compute job `c0937c6d-edf` completed successfully with exit code 0.
+- The job ran `scripts/run.sh`, reproduced `scoring/scores.json`, and passed `python validate.py --compare`.
+- G-PAC achieved zero group-conditional error gap with positive token savings, while marginal PAC had a non-zero group error gap.
 
 ## Stop Justification
 
