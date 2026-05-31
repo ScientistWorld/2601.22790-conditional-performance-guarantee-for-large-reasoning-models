@@ -12,7 +12,7 @@ Local audited run on the deterministic synthetic trace benchmark after fixing th
 
 - `vanilla_pac`: `error_pct = 3.989`, `error_gap_pct = 0.785`, `saved_token_pct = 38.617`
 - `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
-- `c_pac`: `error_pct = 3.029`, `error_gap_pct = 0.000`, `saved_token_pct = 28.078`
+- `c_pac`: `error_pct = 3.061`, `error_gap_pct = 0.000`, `saved_token_pct = 28.256`
 
 This supports the core claim and the learned-group extension on the packaged substitute benchmark: group-aware calibration removes the group risk violation while retaining positive token savings.
 
@@ -29,6 +29,10 @@ Validation initially rejected the first substitute trace distribution because th
 Continuation audit found that C-PAC was implemented but not run by `scripts/method.sh`, and the evaluator initially grouped C-PAC outputs by original labels rather than by learned clusters. Both were fixed: the method script now writes C-PAC artifacts, and `eval/evaluate_routes.py` evaluates C-PAC conditional risk on its learned routing groups, matching the paper's unknown-partition guarantee.
 
 Second continuation audit found that the evaluator trusted method-authored losses and token counts from route artifacts. This was fixed by making `eval/evaluate_routes.py` load `data/synthetic_reasoning_traces.csv` and use route artifacts only for IDs, routing decisions, and learned routing groups. The C-PAC implementation now uses disjoint clustering and calibration subsets, matching the paper's exact learned-partition guarantee rather than the joint variant with an additional gap term.
+
+Continuation audit on restart found one remaining evaluation loophole: a method artifact could choose an easier subset of route IDs or report a looser tolerance. The evaluator now fixes `epsilon = 0.05`, `cal_size = 500`, and `seed = 22790` from `scripts/evaluate.sh`, verifies that each trial's route IDs exactly match the deterministic held-out split, rejects duplicates, and ignores artifact-provided tolerance for scoring.
+
+The same audit also found that threshold search omitted the endpoint `u = 1.0`, and that C-PAC scoring trusted artifact-provided learned group names. Threshold candidates now cover the full `[0, 1]` endpoint, and evaluation recomputes C-PAC cluster labels from the calibration centers and trusted trace uncertainties.
 
 ## Deviations from Paper
 

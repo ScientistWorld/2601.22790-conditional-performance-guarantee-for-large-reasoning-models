@@ -3,9 +3,10 @@
 
 from __future__ import annotations
 
+import csv
 import argparse
 import json
-import csv
+import random
 from collections import defaultdict
 from pathlib import Path
 
@@ -19,11 +20,19 @@ def read_trace_table(path: Path) -> dict[int, dict]:
     traces = {}
     for row in rows:
         row["id"] = int(row["id"])
+        row["uncertainty"] = float(row["uncertainty"])
         row["incremental_loss"] = float(row["incremental_loss"])
         row["thinking_tokens"] = float(row["thinking_tokens"])
         row["nonthinking_tokens"] = float(row["nonthinking_tokens"])
         traces[row["id"]] = row
     return traces
+
+
+def cluster_label(value: float, centers: list[float]) -> str:
+    if not centers:
+        raise ValueError("C-PAC artifact is missing cluster centers")
+    idx = min(range(len(centers)), key=lambda i: abs(value - centers[i]))
+    return f"cluster_{idx}"
 
 
 def stp(route: dict, trace: dict) -> float:
@@ -34,29 +43,54 @@ def stp(route: dict, trace: dict) -> float:
     return 100.0 * (1.0 - spent / trace["thinking_tokens"])
 
 
-def evaluate_artifact(path: Path, traces: dict[int, dict]) -> tuple[str, str, dict]:
+def expected_test_ids(all_ids: list[int], cal_size: int, seed: int, trial: int) -> set[int]:
+    shuffled = list(all_ids)
+    random.Random(seed + trial).shuffle(shuffled)
+    return set(shuffled[cal_size:])
+
+
+def evaluate_artifact(path: Path, traces: dict[int, dict], args: argparse.Namespace) -> tuple[str, str, dict]:
     with path.open() as f:
         artifact = json.load(f)
-    epsilon = artifact["epsilon"]
+    epsilon = args.epsilon
     trial_errors = []
     trial_stp = []
     group_errors: dict[str, list[float]] = defaultdict(list)
+    all_ids = sorted(traces)
 
     for trial in artifact["trials"]:
         routes = trial["routes"]
+        route_ids = [int(route["id"]) for route in routes]
+        expected_ids = expected_test_ids(all_ids, args.cal_size, args.seed, int(trial["trial"]))
+        if len(route_ids) != len(set(route_ids)):
+            raise ValueError(f"{path}: duplicate route ids in trial {trial['trial']}")
+        if set(route_ids) != expected_ids:
+            missing = sorted(expected_ids - set(route_ids))[:5]
+            extra = sorted(set(route_ids) - expected_ids)[:5]
+            raise ValueError(
+                f"{path}: route ids do not match held-out split for trial {trial['trial']} "
+                f"(missing={missing}, extra={extra})"
+            )
         losses = []
         savings = []
         by_group: dict[str, list[dict]] = defaultdict(list)
         for route in routes:
             trace = traces[int(route["id"])]
+            if route["used_model"] not in {"thinking", "nonthinking"}:
+                raise ValueError(f"{path}: invalid used_model={route['used_model']!r}")
             loss = trace["incremental_loss"] if route["used_model"] == "nonthinking" else 0.0
             losses.append(loss)
             savings.append(stp(route, trace))
             # Known-group G-PAC is guaranteed on dataset groups. C-PAC learns an
             # uncertainty partition, so its conditional-risk target is the
             # learned routing group rather than the unavailable original label.
-            group_field = "routing_group" if artifact["method"] == "c_pac" else "true_group"
-            group = route[group_field] if group_field == "routing_group" else trace["group"]
+            if artifact["method"] == "c_pac":
+                centers = trial["calibration"].get("centers", [])
+                if len(centers) != args.clusters:
+                    raise ValueError(f"{path}: expected {args.clusters} C-PAC centers, got {len(centers)}")
+                group = cluster_label(trace["uncertainty"], centers)
+            else:
+                group = trace["group"]
             by_group[group].append({"loss": loss})
         trial_errors.append(100.0 * sum(losses) / len(losses))
         trial_stp.append(sum(savings) / len(savings))
@@ -79,12 +113,16 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--experiment", default="synthetic_known_groups")
     parser.add_argument("--data", default="data/synthetic_reasoning_traces.csv")
+    parser.add_argument("--epsilon", type=float, default=0.05)
+    parser.add_argument("--cal-size", type=int, default=500)
+    parser.add_argument("--seed", type=int, default=22790)
+    parser.add_argument("--clusters", type=int, default=3)
     args = parser.parse_args()
 
     traces = read_trace_table(Path(args.data))
     scores = {"experiments": {args.experiment: {"results": {}}}}
     for path in sorted(Path(args.input_dir).glob(f"{args.experiment}_*.json")):
-        experiment, method, result = evaluate_artifact(path, traces)
+        experiment, method, result = evaluate_artifact(path, traces, args)
         scores["experiments"].setdefault(experiment, {"results": {}})
         scores["experiments"][experiment]["results"][method] = result
 

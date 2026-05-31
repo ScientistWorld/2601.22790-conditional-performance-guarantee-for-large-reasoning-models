@@ -58,7 +58,7 @@ def ucb_for_threshold(samples: list[tuple[dict, float]], threshold: float, alpha
 
 def candidate_thresholds(rows: list[dict]) -> list[float]:
     values = sorted({row["uncertainty"] for row in rows})
-    return [-1.0] + values
+    return [-1.0] + values + [1.0]
 
 
 def calibrate_threshold(rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[float, float]:

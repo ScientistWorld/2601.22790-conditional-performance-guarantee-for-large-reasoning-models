@@ -16,4 +16,4 @@ The paper reports, for Qwen models on MATH-500 with logits-based uncertainty at 
 
 ## Evaluation Protocol
 
-Use a fixed calibration/test split size over repeated seeded trials. Evaluation reads routing artifacts produced by the candidate method, joins them by `id` to the immutable trace table in `data/`, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate thresholds or import the candidate method.
+Use a fixed calibration/test split size, seed, cluster count, and risk tolerance over repeated trials. Evaluation reads routing artifacts produced by the candidate method, verifies that each trial covers exactly the deterministic held-out split, joins routes by `id` to the immutable trace table in `data/`, recomputes C-PAC cluster labels from the reported calibration centers, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate thresholds or import the candidate method.
