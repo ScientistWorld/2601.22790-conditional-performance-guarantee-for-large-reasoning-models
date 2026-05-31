@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: true
-milestone: core_claim
-notes: "Validation consistency fixed after regenerating the packaged trace benchmark. python validate.py and python validate.py --compare pass; vanilla PAC ErrorGap is 1.492% vs paper 1.020%, and G-PAC has zero ErrorGap with positive STP."
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
