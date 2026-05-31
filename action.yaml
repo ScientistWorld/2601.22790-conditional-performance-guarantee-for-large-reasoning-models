@@ -1,5 +1,5 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing final route artifacts; populate split scores."
+notes: "Disjoint artifact-rescoring split; 18 train metrics and 18 test metrics across 3 methods. Train/test gaps are modest: proposed methods keep error_gap_pct at 0.0 on both slices, vanilla_pac rises from 0.667 train to 1.489 test; no missing/null metrics or byte-identical slice failure."
