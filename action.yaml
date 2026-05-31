@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Improvements: hidden test subset is no longer the visible train complement; added balanced/worst-group error and min group token-savings metrics; completed metric descriptions. Notes: Python evaluators were not run by design-only instruction; see DESIGN_NOTES.md."
