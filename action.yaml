@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
+action: pending
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Fixed the validation failure by retuning and regenerating the deterministic trace data so vanilla PAC's primary metric is consistent with the paper scale; G-PAC and C-PAC retain zero error gap with positive token savings; validation and comparison checks pass."
+milestone: core_claim
+notes: ""
