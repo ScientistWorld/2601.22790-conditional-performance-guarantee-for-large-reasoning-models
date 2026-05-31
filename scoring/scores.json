@@ -2,6 +2,11 @@
   "experiments": {
     "synthetic_known_groups": {
       "results": {
+        "c_pac": {
+          "error_pct": 3.1071428571428568,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": 29.141913110803795
+        },
         "g_pac": {
           "error_pct": 3.457142857142857,
           "error_gap_pct": 0.0,

@@ -34,7 +34,11 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         trial_stp.append(sum(stp(r) for r in routes) / len(routes))
         by_group: dict[str, list[dict]] = defaultdict(list)
         for route in routes:
-            by_group[route["true_group"]].append(route)
+            # Known-group G-PAC is guaranteed on dataset groups. C-PAC learns an
+            # uncertainty partition, so its conditional-risk target is the
+            # learned routing group rather than the unavailable original label.
+            group_field = "routing_group" if artifact["method"] == "c_pac" else "true_group"
+            by_group[route[group_field]].append(route)
         for group, items in by_group.items():
             group_errors[group].append(sum(r["incremental_loss"] for r in items) / len(items))
 

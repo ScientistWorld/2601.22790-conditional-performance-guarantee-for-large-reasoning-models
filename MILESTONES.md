@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Vanilla PAC leaves a nonzero group error gap, while G-PAC reduces the reproduced group error gap to zero and retains positive saved-token percentage.
 - `python validate.py` and `python validate.py --compare` pass.
 
+### [2026-05-31 00:00] - core_claim_plus
+- Audited and fixed the learned-group C-PAC path so `scripts/method.sh` runs it and evaluation measures conditional risk on learned routing clusters.
+- C-PAC also reaches zero reproduced error gap on the packaged trace benchmark with positive saved-token percentage.
+- Re-ran `scripts/evaluate.sh` and `python validate.py --compare`; all checks pass.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: false
-milestone: core_claim
-notes: "Core claim reproduced on the packaged heterogeneous reasoning trace benchmark: G-PAC achieves zero group error gap with positive token savings; validation and comparison checks pass."
+milestone: core_claim_plus
+notes: "Audited the workspace, fixed the missing C-PAC run and learned-cluster evaluation, and reproduced both G-PAC and C-PAC zero error-gap results with positive token savings; validation and comparison checks pass."
