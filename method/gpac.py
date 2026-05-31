@@ -134,6 +134,29 @@ def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi:
     centers = one_dim_kmeans([r["uncertainty"] for r in cluster_rows], k)
     clustered = assign_clusters(threshold_rows, centers)
     thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
+    for idx in range(k):
+        group = f"cluster_{idx}"
+        thresholds.setdefault(group, -1.0)
+        ucbs.setdefault(group, 0.0)
+    return thresholds, ucbs, centers
+
+
+def clustered_thresholds_joint(
+    cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int
+) -> tuple[dict, dict, list[float]]:
+    """C-PAC with joint clustering and calibration on the same rows.
+
+    This matches the paper's sample-efficient learned-partition variant. The
+    theoretical guarantee includes an additional partition-gap term; the
+    evaluator measures the resulting empirical conditional gap directly.
+    """
+    centers = one_dim_kmeans([r["uncertainty"] for r in cal_rows], k)
+    clustered = assign_clusters(cal_rows, centers)
+    thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
+    for idx in range(k):
+        group = f"cluster_{idx}"
+        thresholds.setdefault(group, -1.0)
+        ucbs.setdefault(group, 0.0)
     return thresholds, ucbs, centers
 
 
@@ -146,7 +169,7 @@ def make_routes(test_rows: list[dict], method: str, threshold_info: dict) -> lis
         elif method == "g_pac":
             group_key = row["group"]
             threshold = threshold_info["thresholds"].get(group_key, -1.0)
-        elif method == "c_pac":
+        elif method in {"c_pac", "c_pac_joint"}:
             group_key = cluster_label(row["uncertainty"], threshold_info["centers"])
             threshold = threshold_info["thresholds"].get(group_key, -1.0)
         else:
@@ -181,6 +204,11 @@ def run_method(rows: list[dict], method: str, args: argparse.Namespace) -> dict:
             info = {"thresholds": thresholds, "ucbs": ucbs}
         elif method == "c_pac":
             thresholds, ucbs, centers = clustered_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, args.clusters, sample_seed)
+            info = {"thresholds": thresholds, "ucbs": ucbs, "centers": centers}
+        elif method == "c_pac_joint":
+            thresholds, ucbs, centers = clustered_thresholds_joint(
+                cal_rows, args.epsilon, args.alpha, args.pi, args.clusters, sample_seed
+            )
             info = {"thresholds": thresholds, "ucbs": ucbs, "centers": centers}
         else:
             raise ValueError(method)

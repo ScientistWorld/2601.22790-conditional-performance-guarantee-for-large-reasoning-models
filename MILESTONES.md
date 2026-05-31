@@ -25,5 +25,10 @@
 - Removed method-name leakage from strict method-agnostic documentation and made learned-group evaluation depend on artifact structure instead of a specific method name.
 - Updated the standalone evaluator to report all nonzero-coefficient metrics in `scoring/scores.json`.
 
+### [2026-05-31 14:12] - core_claim_plus
+- Added the paper's joint learned-partition C-PAC variant as `c_pac_joint`, while keeping disjoint C-PAC as `c_pac`.
+- Local `bash scripts/reproduce.sh && python validate.py --compare && bash scripts/evaluate_train.sh && bash scripts/evaluate_test.sh` passes with `c_pac_joint` reaching zero measured conditional error gap.
+- Scheduler validation is pending before claiming `secondary_claims`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

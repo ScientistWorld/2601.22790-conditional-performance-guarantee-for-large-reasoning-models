@@ -18,7 +18,7 @@ from pathlib import Path
 
 SLICE = "test"
 SLICE_FRACTION = 0.4
-PUBLIC_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac"}
+PUBLIC_METHOD_NAMES = {"pac": "vanilla_pac", "g_pac": "g_pac", "c_pac": "c_pac", "c_pac_joint": "c_pac_joint"}
 
 
 def read_trace_table(path: Path) -> dict[int, dict]:

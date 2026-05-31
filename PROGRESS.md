@@ -13,6 +13,7 @@ Local audited run on the deterministic synthetic trace benchmark after fixing th
 - `vanilla_pac`: `error_pct = 3.989`, `error_gap_pct = 0.785`, `saved_token_pct = 38.617`
 - `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
 - `c_pac`: `error_pct = 3.061`, `error_gap_pct = 0.000`, `saved_token_pct = 28.256`
+- `c_pac_joint`: `error_pct = 3.079`, `error_gap_pct = 0.000`, `saved_token_pct = 29.638`
 
 This supports the core claim and the learned-group extension on the packaged substitute benchmark: group-aware calibration removes the group risk violation while retaining positive token savings.
 
@@ -21,6 +22,8 @@ Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py 
 - `vanilla_pac`: `error_pct = 3.989`, `error_gap_pct = 0.785`, `saved_token_pct = 38.617`
 - `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
 - `c_pac`: `error_pct = 3.061`, `error_gap_pct = 0.000`, `saved_token_pct = 28.256`
+
+Local continuation run added the paper's joint learned-partition C-PAC variant and reran `bash scripts/reproduce.sh`, `python validate.py --compare`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh`. The new `c_pac_joint` route reaches `error_pct = 3.079`, `error_gap_pct = 0.000`, and `saved_token_pct = 29.638` on the packaged benchmark. Scheduler validation is pending before claiming a higher milestone.
 
 ## Remaining
 
@@ -32,7 +35,7 @@ The paper's paired LLM outputs and router outputs are not released with the pape
 
 Validation initially rejected the first substitute trace distribution because the vanilla PAC group-gap was too large relative to the paper's reported baseline scale. The trace generator was adjusted only in data difficulty, then `scripts/reproduce.sh` was rerun to regenerate `scoring/scores.json`; `python validate.py` and `python validate.py --compare` now pass with vanilla PAC group-gap `0.785%` versus the paper's `1.020%`.
 
-Continuation audit found that C-PAC was implemented but not run by `scripts/method.sh`, and the evaluator initially grouped C-PAC outputs by original labels rather than by learned clusters. Both were fixed: the method script now writes C-PAC artifacts, and `eval/evaluate_routes.py` evaluates C-PAC conditional risk on its learned routing groups, matching the paper's unknown-partition guarantee.
+Continuation audit found that C-PAC was implemented but not run by `scripts/method.sh`, and the evaluator initially grouped C-PAC outputs by original labels rather than by learned clusters. Both were fixed: the method script now writes C-PAC artifacts, and `eval/evaluate_routes.py` evaluates C-PAC conditional risk on its learned routing groups, matching the paper's unknown-partition guarantee. A later continuation added the joint C-PAC variant where uncertainty clusters and thresholds use the same calibration rows, matching the sample-efficient learned-partition variant reported in the paper.
 
 Second continuation audit found that the evaluator trusted method-authored losses and token counts from route artifacts. This was fixed by making `eval/evaluate_routes.py` load `data/synthetic_reasoning_traces.csv` and use route artifacts only for IDs, routing decisions, and learned routing groups. The C-PAC implementation now uses disjoint clustering and calibration subsets, matching the paper's exact learned-partition guarantee rather than the joint variant with an additional gap term.
 

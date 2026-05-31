@@ -9,7 +9,7 @@ python method/gpac.py \
   --data data/synthetic_reasoning_traces.csv \
   --output-dir outputs \
   --experiment synthetic_known_groups \
-  --methods g_pac,c_pac \
+  --methods g_pac,c_pac,c_pac_joint \
   --epsilon 0.05 \
   --alpha 0.05 \
   --pi 0.5 \

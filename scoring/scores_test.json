@@ -12,6 +12,14 @@
           "saved_token_pct": 28.17214426104069,
           "min_group_saved_token_pct": 0.17129107523326442
         },
+        "c_pac_joint": {
+          "error_pct": 3.0089285714285716,
+          "balanced_error_pct": 2.978044775202969,
+          "worst_group_error_pct": 3.0801896084996514,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": 29.79714426104069,
+          "min_group_saved_token_pct": 1.2054513406253915
+        },
         "g_pac": {
           "error_pct": 3.5089285714285716,
           "balanced_error_pct": 3.5931036458012127,
