@@ -1,0 +1,34 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "synthetic_known_groups": {
+      "_slice": "train",
+      "results": {
+        "c_pac": {
+          "error_pct": 3.107142857142857,
+          "balanced_error_pct": 3.0478940804139145,
+          "worst_group_error_pct": 3.468245879255246,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": 28.720386535344364,
+          "min_group_saved_token_pct": 1.395208698204394
+        },
+        "g_pac": {
+          "error_pct": 3.6339285714285716,
+          "balanced_error_pct": 3.6503569888423195,
+          "worst_group_error_pct": 3.8180912322258433,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": 33.59538653534436,
+          "min_group_saved_token_pct": 24.75499706083577
+        },
+        "vanilla_pac": {
+          "error_pct": 3.999999999999999,
+          "balanced_error_pct": 4.322035539917981,
+          "worst_group_error_pct": 5.666838479248182,
+          "error_gap_pct": 0.6668384792481816,
+          "saved_token_pct": 38.88110082105864,
+          "min_group_saved_token_pct": 21.33960028043148
+        }
+      }
+    }
+  }
+}
