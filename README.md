@@ -43,7 +43,7 @@ The paper introduces group-conditional PAC reasoning, a routing framework that g
 
 The system has a strong thinking model and a cheaper non-thinking model. For each input, an uncertainty score in `[0, 1]` estimates whether the cheaper output is risky. Calibration searches for the largest uncertainty threshold whose upper confidence bound on incremental loss is below a tolerance.
 
-G-PAC calibrates a separate threshold for each known group. C-PAC first clusters calibration examples in one-dimensional uncertainty-score space, then calibrates thresholds for the learned groups. At deployment, the input's group determines the threshold; examples below the threshold use the cheaper model and the rest use the thinking model.
+G-PAC calibrates a separate threshold for each known group. C-PAC first clusters one split of the calibration examples in one-dimensional uncertainty-score space, then calibrates thresholds for the learned groups on a disjoint split. At deployment, the input's group determines the threshold; examples below the threshold use the cheaper model and the rest use the thinking model.
 
 ## Main Claims
 
@@ -69,7 +69,7 @@ The paper reports, for Qwen models on MATH-500 with logits-based uncertainty at 
 
 ## Evaluation Protocol
 
-Use a fixed calibration/test split size over repeated seeded trials. Evaluation reads routing artifacts produced by the candidate method and computes the three metrics from the artifacts. Evaluation code must not recalibrate thresholds or import the candidate method.
+Use a fixed calibration/test split size, seed, cluster count, and risk tolerance over repeated trials. Evaluation reads routing artifacts produced by the candidate method, verifies that each trial covers exactly the deterministic held-out split, joins routes by `id` to the immutable trace table in `data/`, recomputes C-PAC cluster labels from the reported calibration centers, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate thresholds or import the candidate method.
 
 ---
 
@@ -150,12 +150,38 @@ Use a fixed calibration/test split size over repeated seeded trials. Evaluation 
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 13:29] - core_claim
+- Verified the packaged reproduction with `bash scripts/reproduce.sh` and `python validate.py --compare`.
+- Hardened evaluation to score immutable trace data by route ID instead of trusting method-authored losses or token counts.
+- Updated C-PAC to use disjoint uncertainty clustering and threshold calibration, matching the exact learned-group guarantee.
+
+### [2026-05-31 13:32] - core_claim
+- Audited continuation state and found the method implements the paper's PAC, G-PAC, and C-PAC calibration steps.
+- Fixed evaluation to use a fixed tolerance and verify exact deterministic held-out route IDs per trial.
+- Fixed threshold search to include `u = 1.0` and made evaluation recompute C-PAC learned groups from calibration centers.
+- Local `bash scripts/reproduce.sh && python validate.py --compare` passes; scheduler validation is pending before restoring a higher milestone.
+
+### [2026-05-31 13:36] - core_claim_plus
+- Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py --compare` inside the packaged container with exit code 0.
+- Restored `core_claim_plus`: the packaged benchmark validates both the known-group G-PAC claim and the learned-group C-PAC extension.
+- Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
