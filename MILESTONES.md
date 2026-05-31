@@ -21,4 +21,4 @@
 - Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
