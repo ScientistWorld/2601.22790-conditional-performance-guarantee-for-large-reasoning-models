@@ -5,17 +5,17 @@
         "c_pac": {
           "error_pct": 3.060714285714286,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 28.256198825089506
+          "saved_token_pct": 28.256198825089502
         },
         "g_pac": {
           "error_pct": 3.432142857142857,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 32.670484539375224
+          "saved_token_pct": 32.67048453937521
         },
         "vanilla_pac": {
-          "error_pct": 3.9892857142857148,
-          "error_gap_pct": 0.7854462918943733,
-          "saved_token_pct": 38.61691311080379
+          "error_pct": 3.9892857142857125,
+          "error_gap_pct": 0.7854462918943727,
+          "saved_token_pct": 38.616913110803765
         }
       }
     }
