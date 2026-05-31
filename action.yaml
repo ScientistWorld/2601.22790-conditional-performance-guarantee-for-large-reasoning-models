@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU validation for added joint C-PAC learned-partition variant; run.sh reruns reproduce, compare validation, and train/test scorers."
+notes: "Final verification passed; workspace is ready as a core_claim_plus gym, with synthetic trace limitation documented."
