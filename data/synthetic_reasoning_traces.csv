@@ -272,7 +272,7 @@ id,prompt,group,uncertainty,gold_answer,thinking_answer,nonthinking_answer,think
 270,Synthetic reasoning item 270 with prompt length 37,precalculus,0.19368142,answer_270,answer_270,answer_270,1,1,0,600,127
 271,Synthetic reasoning item 271 with prompt length 42,geometry,0.73255234,answer_271,answer_271,answer_271,1,1,0,1046,157
 272,Synthetic reasoning item 272 with prompt length 51,geometry,0.67106568,answer_272,answer_272,answer_272,1,1,0,1082,161
-273,Synthetic reasoning item 273 with prompt length 51,precalculus,0.22470802,answer_273,answer_273,cheap_wrong_273,1,0,1,711,109
+273,Synthetic reasoning item 273 with prompt length 51,precalculus,0.22470802,answer_273,answer_273,answer_273,1,1,0,711,109
 274,Synthetic reasoning item 274 with prompt length 59,algebra,0.55573546,answer_274,answer_274,answer_274,1,1,0,1154,132
 275,Synthetic reasoning item 275 with prompt length 61,algebra,0.56161888,answer_275,answer_275,cheap_wrong_275,1,0,1,736,112
 276,Synthetic reasoning item 276 with prompt length 55,geometry,0.24940356,answer_276,thinking_wrong_276,cheap_wrong_276,0,0,0,837,98

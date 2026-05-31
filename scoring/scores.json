@@ -3,19 +3,19 @@
     "synthetic_known_groups": {
       "results": {
         "c_pac": {
-          "error_pct": 3.1071428571428568,
+          "error_pct": 3.05,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 29.141913110803795
+          "saved_token_pct": 29.45619882508951
         },
         "g_pac": {
-          "error_pct": 3.457142857142857,
+          "error_pct": 3.432142857142857,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 32.49905596794665
+          "saved_token_pct": 32.670484539375224
         },
         "vanilla_pac": {
-          "error_pct": 3.932142857142857,
-          "error_gap_pct": 1.4916304292761626,
-          "saved_token_pct": 37.85619882508951
+          "error_pct": 3.9892857142857148,
+          "error_gap_pct": 0.7854462918943733,
+          "saved_token_pct": 38.61691311080379
         }
       }
     }

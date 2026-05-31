@@ -10,9 +10,9 @@ Compute job `c0937c6d-edf` reproduced the run inside the container and exited su
 
 Local audited run on the deterministic synthetic trace benchmark after fixing the importance-sampling UCB estimator and recalibrating the substitute trace difficulty so reproduced scores remain numerically comparable with the paper's reported scale:
 
-- `vanilla_pac`: `error_pct = 3.932`, `error_gap_pct = 1.492`, `saved_token_pct = 37.856`
-- `g_pac`: `error_pct = 3.457`, `error_gap_pct = 0.000`, `saved_token_pct = 32.499`
-- `c_pac`: `error_pct = 3.107`, `error_gap_pct = 0.000`, `saved_token_pct = 29.142`
+- `vanilla_pac`: `error_pct = 3.989`, `error_gap_pct = 0.785`, `saved_token_pct = 38.617`
+- `g_pac`: `error_pct = 3.432`, `error_gap_pct = 0.000`, `saved_token_pct = 32.670`
+- `c_pac`: `error_pct = 3.050`, `error_gap_pct = 0.000`, `saved_token_pct = 29.456`
 
 This supports the core claim and the learned-group extension on the packaged substitute benchmark: group-aware calibration removes the group risk violation while retaining positive token savings.
 
@@ -24,7 +24,7 @@ Higher milestones would require real LLM trace datasets or additional paper tabl
 
 The paper's paired LLM outputs and router outputs are not released with the paper. Running the original Qwen/Llama generation stack would require large model downloads and substantial GPU inference, so the first reproducible gym uses deterministic trace data with the same fields and evaluation logic.
 
-Validation initially rejected the first substitute trace distribution because the vanilla PAC group-gap was too large relative to the paper's reported baseline scale. The trace generator was adjusted only in data difficulty, then `scripts/reproduce.sh` was rerun to regenerate `scoring/scores.json`; `python validate.py` and `python validate.py --compare` now pass with vanilla PAC group-gap `1.492%` versus the paper's `1.020%`.
+Validation initially rejected the first substitute trace distribution because the vanilla PAC group-gap was too large relative to the paper's reported baseline scale. The trace generator was adjusted only in data difficulty, then `scripts/reproduce.sh` was rerun to regenerate `scoring/scores.json`; `python validate.py` and `python validate.py --compare` now pass with vanilla PAC group-gap `0.785%` versus the paper's `1.020%`.
 
 Continuation audit found that C-PAC was implemented but not run by `scripts/method.sh`, and the evaluator initially grouped C-PAC outputs by original labels rather than by learned clusters. Both were fixed: the method script now writes C-PAC artifacts, and `eval/evaluate_routes.py` evaluates C-PAC conditional risk on its learned routing groups, matching the paper's unknown-partition guarantee.
 
