@@ -1,9 +1,9 @@
 #!/bin/bash
-# CPU smoke/reproduction job for G-PAC on deterministic reasoning traces.
+# Run the train/test split scoring harness against existing route artifacts.
 
 set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
