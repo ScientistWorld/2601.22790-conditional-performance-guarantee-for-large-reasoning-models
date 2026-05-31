@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: true
 milestone: core_claim
-notes: "Compute job c0937c6d-edf passed validation. G-PAC reached zero group ErrorGap with positive STP on the packaged trace benchmark, while vanilla PAC retained a non-zero group ErrorGap."
+notes: "Validation consistency fixed after regenerating the packaged trace benchmark. python validate.py and python validate.py --compare pass; G-PAC has zero ErrorGap with positive STP, while vanilla PAC retains a non-zero group ErrorGap."

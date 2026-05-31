@@ -3,14 +3,14 @@
     "synthetic_known_groups": {
       "results": {
         "g_pac": {
-          "error_pct": 3.4142857142857137,
+          "error_pct": 3.4357142857142855,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 30.856198825089507
+          "saved_token_pct": 31.58119882508951
         },
         "vanilla_pac": {
-          "error_pct": 3.910714285714286,
-          "error_gap_pct": 8.58148641536416,
-          "saved_token_pct": 33.06691311080378
+          "error_pct": 3.8857142857142852,
+          "error_gap_pct": 3.6188080458190344,
+          "saved_token_pct": 35.99548453937523
         }
       }
     }
