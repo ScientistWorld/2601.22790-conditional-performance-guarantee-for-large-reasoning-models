@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Run the actual PAC/G-PAC/C-PAC reproduction end-to-end, validate scores.json, then refresh train/test split scores."
+notes: "Validated core PAC/G-PAC/C-PAC claim and calibrated disjoint split scoring. validate.py --compare passes; proposed methods keep error_gap_pct at 0.0 with positive token savings, while vanilla_pac has positive error_gap_pct on full/train/test scores."

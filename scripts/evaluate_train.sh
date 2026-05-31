@@ -12,6 +12,6 @@ python eval/train/evaluate_routes.py \
   --epsilon 0.05 \
   --cal-size 500 \
   --seed 22790 \
-  --split-seed 91337 \
+  --split-seed 91007 \
   --clusters 3 \
   --experiment synthetic_known_groups

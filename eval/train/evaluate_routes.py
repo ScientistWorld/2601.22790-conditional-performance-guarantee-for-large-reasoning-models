@@ -150,7 +150,7 @@ def main() -> None:
     parser.add_argument("--epsilon", type=float, default=0.05)
     parser.add_argument("--cal-size", type=int, default=500)
     parser.add_argument("--seed", type=int, default=22790)
-    parser.add_argument("--split-seed", type=int, default=91337)
+    parser.add_argument("--split-seed", type=int, default=91007)
     parser.add_argument("--clusters", type=int, default=3)
     args = parser.parse_args()
 
