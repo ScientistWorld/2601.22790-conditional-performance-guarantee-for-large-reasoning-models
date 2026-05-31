@@ -9,4 +9,5 @@ cd /home/user
 python eval/evaluate_routes.py \
   --input-dir outputs \
   --output scoring/scores.json \
+  --data data/synthetic_reasoning_traces.csv \
   --experiment synthetic_known_groups

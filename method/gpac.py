@@ -114,13 +114,25 @@ def cluster_label(value: float, centers: list[float]) -> str:
     return f"cluster_{idx}"
 
 
-def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int) -> tuple[dict, dict, list[float]]:
-    centers = one_dim_kmeans([r["uncertainty"] for r in cal_rows], k)
+def assign_clusters(rows: list[dict], centers: list[float]) -> list[dict]:
     clustered = []
-    for row in cal_rows:
+    for row in rows:
         new_row = dict(row)
         new_row["group"] = cluster_label(row["uncertainty"], centers)
         clustered.append(new_row)
+    return clustered
+
+
+def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int) -> tuple[dict, dict, list[float]]:
+    """C-PAC with disjoint clustering and calibration subsets.
+
+    The paper gives exact learned-group coverage for sample splitting. We use
+    half of the calibration rows to learn 1D uncertainty clusters and the other
+    half to calibrate thresholds for those learned groups.
+    """
+    cluster_rows, threshold_rows = split(cal_rows, max(1, len(cal_rows) // 2), seed)
+    centers = one_dim_kmeans([r["uncertainty"] for r in cluster_rows], k)
+    clustered = assign_clusters(threshold_rows, centers)
     thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
     return thresholds, ucbs, centers
 

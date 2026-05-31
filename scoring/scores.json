@@ -3,9 +3,9 @@
     "synthetic_known_groups": {
       "results": {
         "c_pac": {
-          "error_pct": 3.05,
+          "error_pct": 3.0285714285714285,
           "error_gap_pct": 0.0,
-          "saved_token_pct": 29.45619882508951
+          "saved_token_pct": 28.07762739651808
         },
         "g_pac": {
           "error_pct": 3.432142857142857,
