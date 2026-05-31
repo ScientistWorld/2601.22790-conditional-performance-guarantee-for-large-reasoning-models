@@ -1,6 +1,6 @@
 # The system reads this file after the turn ends.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; docs are method-agnostic, evaluator is reusable, and scoring now reports all nonzero-coefficient metrics. Limitation: synthetic trace benchmark."
+notes: "CPU validation for added joint C-PAC learned-partition variant; run.sh reruns reproduce, compare validation, and train/test scorers."
