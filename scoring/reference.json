@@ -1,0 +1,19 @@
+{
+  "experiments": {
+    "synthetic_known_groups": {
+      "description": "Core group-conditional routing claim, aligned with the paper's Qwen MATH-500 logits setting but evaluated on reproducible synthetic reasoning traces.",
+      "weight": 1.0,
+      "primary_metric": "error_gap_pct",
+      "metrics": {
+        "error_pct": {"higher_is_better": false, "coefficient": -0.5},
+        "error_gap_pct": {"higher_is_better": false, "coefficient": -1.0},
+        "saved_token_pct": {"higher_is_better": true, "coefficient": 0.4}
+      },
+      "results": {
+        "vanilla_pac": {"type": "baseline", "error_pct": 3.08, "error_gap_pct": 1.02, "saved_token_pct": 56.86},
+        "g_pac": {"type": "proposed", "error_pct": 2.78, "error_gap_pct": 0.0, "saved_token_pct": 43.44},
+        "c_pac": {"type": "proposed", "error_pct": 2.56, "error_gap_pct": 0.0, "saved_token_pct": 43.19}
+      }
+    }
+  }
+}

@@ -16,4 +16,4 @@
 
 set -e
 
-# uv pip install --system <packages>
+# The implementation uses only the Python standard library.

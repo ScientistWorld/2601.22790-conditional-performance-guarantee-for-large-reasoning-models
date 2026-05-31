@@ -1,15 +1,19 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+`error_pct` is the mean incremental binary loss on the held-out test traces, expressed as a percentage. An error is counted when the strong reference answer is correct but the routed system uses a cheaper answer that is wrong.
+
+`error_gap_pct` is the sum of group-wise excess risk above the tolerance, expressed as a percentage. Zero means no evaluated group exceeds the target risk.
+
+`saved_token_pct` compares routed token cost against always using the strong reference answerer. Higher values mean more tokens are saved.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The main baseline is marginal PAC routing, which calibrates one threshold for the whole population. The target behavior is group-conditional risk control with comparable token savings.
+
+The paper reports, for Qwen models on MATH-500 with logits-based uncertainty at `epsilon = 0.05`, marginal PAC `ErrorGap = 1.02%` and `STP = 56.86%`, while G-PAC reaches `ErrorGap = 0.00%` with `STP = 43.44%`.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Use a fixed calibration/test split size over repeated seeded trials. Evaluation reads routing artifacts produced by the candidate method and computes the three metrics from the artifacts. Evaluation code must not recalibrate thresholds or import the candidate method.
