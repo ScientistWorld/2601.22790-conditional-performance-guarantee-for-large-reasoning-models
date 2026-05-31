@@ -6,16 +6,16 @@ Implemented the paper's marginal PAC baseline and G-PAC known-group calibration 
 
 ## Results
 
-Local pre-submit run on the deterministic synthetic trace benchmark:
+Local audited run on the deterministic synthetic trace benchmark after fixing the importance-sampling UCB estimator:
 
-- `vanilla_pac`: `error_pct = 1.707`, `error_gap_pct = 12.042`, `saved_token_pct = 3.981`
-- `g_pac`: `error_pct = 1.396`, `error_gap_pct = 0.000`, `saved_token_pct = 14.981`
+- `vanilla_pac`: `error_pct = 3.911`, `error_gap_pct = 8.581`, `saved_token_pct = 33.067`
+- `g_pac`: `error_pct = 3.414`, `error_gap_pct = 0.000`, `saved_token_pct = 30.856`
 
 This supports the core claim on the packaged substitute benchmark: group-aware calibration removes the group risk violation while retaining positive token savings.
 
 ## Remaining
 
-Submit the CPU job to reproduce the local run inside the compute container. Higher milestones would require adding C-PAC learned-group coverage and real LLM trace datasets.
+Submit the CPU job to reproduce the audited local run inside the compute container. Higher milestones would require adding C-PAC learned-group coverage and real LLM trace datasets.
 
 ## Issues
 

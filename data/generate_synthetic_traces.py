@@ -18,7 +18,7 @@ from pathlib import Path
 
 GROUPS = [
     ("algebra", 0.44, 0.025, 0.42),
-    ("precalculus", 0.10, 0.520, 0.24),
+    ("precalculus", 0.10, 0.240, 0.24),
     ("geometry", 0.28, 0.045, 0.50),
     ("number_theory", 0.18, 0.015, 0.36),
 ]

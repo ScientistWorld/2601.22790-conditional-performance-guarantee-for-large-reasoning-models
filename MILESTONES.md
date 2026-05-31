@@ -13,6 +13,10 @@
 - Implemented deterministic trace data, method artifacts, and method-independent evaluation.
 - Local end-to-end run completed and passed `python validate.py --compare`.
 
+### [2026-05-31 13:25] - method_runs
+- Audited the implementation and fixed the UCB estimator to use the paper's sampled importance variables with Bernoulli query indicators.
+- Re-ran the local benchmark; G-PAC achieves zero group error gap while marginal PAC has a non-zero group violation.
+
 ## Stop Justification
 
 Not stopped.

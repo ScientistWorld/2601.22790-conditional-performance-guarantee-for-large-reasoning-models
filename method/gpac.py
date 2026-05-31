@@ -10,8 +10,9 @@ import math
 import random
 from collections import defaultdict
 from pathlib import Path
+from statistics import NormalDist
 
-Z_95 = 1.6448536269514722
+STANDARD_NORMAL = NormalDist()
 
 
 def read_traces(path: Path) -> list[dict]:
@@ -26,10 +27,24 @@ def read_traces(path: Path) -> list[dict]:
     return rows
 
 
-def ucb_for_threshold(rows: list[dict], threshold: float, alpha: float, pi: float) -> float:
+def draw_importance_samples(rows: list[dict], pi: float, seed: int) -> list[tuple[dict, float]]:
+    """Draw the paper's importance-sampling variables for one calibration set."""
+    if not rows:
+        return []
+    rng = random.Random(seed)
+    m = max(1, int(math.ceil(len(rows) / pi)))
+    samples = []
+    for _ in range(m):
+        row = rows[rng.randrange(len(rows))]
+        xi = 1.0 if rng.random() < pi else 0.0
+        samples.append((row, xi))
+    return samples
+
+
+def ucb_for_threshold(samples: list[tuple[dict, float]], threshold: float, alpha: float, pi: float) -> float:
     values = [
-        row["incremental_loss"] * (1.0 / pi) * (1.0 if row["uncertainty"] <= threshold else 0.0)
-        for row in rows
+        row["incremental_loss"] * (xi / pi) * (1.0 if row["uncertainty"] <= threshold else 0.0)
+        for row, xi in samples
     ]
     if not values:
         return 0.0
@@ -37,7 +52,8 @@ def ucb_for_threshold(rows: list[dict], threshold: float, alpha: float, pi: floa
     if len(values) == 1:
         return mean
     var = sum((v - mean) ** 2 for v in values) / (len(values) - 1)
-    return mean + Z_95 * math.sqrt(var) / math.sqrt(len(values))
+    z_alpha = STANDARD_NORMAL.inv_cdf(1.0 - alpha)
+    return mean + z_alpha * math.sqrt(var) / math.sqrt(len(values))
 
 
 def candidate_thresholds(rows: list[dict]) -> list[float]:
@@ -45,11 +61,12 @@ def candidate_thresholds(rows: list[dict]) -> list[float]:
     return [-1.0] + values
 
 
-def calibrate_threshold(rows: list[dict], epsilon: float, alpha: float, pi: float) -> tuple[float, float]:
+def calibrate_threshold(rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[float, float]:
+    samples = draw_importance_samples(rows, pi, seed)
     best = -1.0
     best_ucb = 0.0
     for threshold in candidate_thresholds(rows):
-        ucb = ucb_for_threshold(rows, threshold, alpha, pi)
+        ucb = ucb_for_threshold(samples, threshold, alpha, pi)
         if ucb <= epsilon and threshold >= best:
             best = threshold
             best_ucb = ucb
@@ -62,19 +79,19 @@ def split(rows: list[dict], cal_size: int, seed: int) -> tuple[list[dict], list[
     return shuffled[:cal_size], shuffled[cal_size:]
 
 
-def group_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float) -> tuple[dict, dict]:
+def group_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[dict, dict]:
     by_group: dict[str, list[dict]] = defaultdict(list)
     for row in cal_rows:
         by_group[row["group"]].append(row)
     thresholds = {}
     ucbs = {}
-    for group, rows in sorted(by_group.items()):
-        thresholds[group], ucbs[group] = calibrate_threshold(rows, epsilon, alpha, pi)
+    for offset, (group, rows) in enumerate(sorted(by_group.items())):
+        thresholds[group], ucbs[group] = calibrate_threshold(rows, epsilon, alpha, pi, seed + 7919 * offset)
     return thresholds, ucbs
 
 
-def global_threshold(cal_rows: list[dict], epsilon: float, alpha: float, pi: float) -> tuple[float, float]:
-    return calibrate_threshold(cal_rows, epsilon, alpha, pi)
+def global_threshold(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[float, float]:
+    return calibrate_threshold(cal_rows, epsilon, alpha, pi, seed)
 
 
 def one_dim_kmeans(values: list[float], k: int, iterations: int = 50) -> list[float]:
@@ -97,14 +114,14 @@ def cluster_label(value: float, centers: list[float]) -> str:
     return f"cluster_{idx}"
 
 
-def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int) -> tuple[dict, dict, list[float]]:
+def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int) -> tuple[dict, dict, list[float]]:
     centers = one_dim_kmeans([r["uncertainty"] for r in cal_rows], k)
     clustered = []
     for row in cal_rows:
         new_row = dict(row)
         new_row["group"] = cluster_label(row["uncertainty"], centers)
         clustered.append(new_row)
-    thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi)
+    thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
     return thresholds, ucbs, centers
 
 
@@ -143,14 +160,15 @@ def run_method(rows: list[dict], method: str, args: argparse.Namespace) -> dict:
     trials = []
     for t in range(args.trials):
         cal_rows, test_rows = split(rows, args.cal_size, args.seed + t)
+        sample_seed = args.seed + 104729 * (t + 1)
         if method == "pac":
-            threshold, ucb = global_threshold(cal_rows, args.epsilon, args.alpha, args.pi)
+            threshold, ucb = global_threshold(cal_rows, args.epsilon, args.alpha, args.pi, sample_seed)
             info = {"threshold": threshold, "ucb": ucb}
         elif method == "g_pac":
-            thresholds, ucbs = group_thresholds(cal_rows, args.epsilon, args.alpha, args.pi)
+            thresholds, ucbs = group_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, sample_seed)
             info = {"thresholds": thresholds, "ucbs": ucbs}
         elif method == "c_pac":
-            thresholds, ucbs, centers = clustered_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, args.clusters)
+            thresholds, ucbs, centers = clustered_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, args.clusters, sample_seed)
             info = {"thresholds": thresholds, "ucbs": ucbs, "centers": centers}
         else:
             raise ValueError(method)

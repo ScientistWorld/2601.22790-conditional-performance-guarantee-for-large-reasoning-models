@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test job to reproduce the deterministic G-PAC trace benchmark, evaluate routing artifacts, and validate scores. Expected result: G-PAC zero ErrorGap with positive STP while vanilla PAC has non-zero ErrorGap."
+notes: "CPU test job after audit fix: rerun deterministic G-PAC trace benchmark with sampled importance UCB, evaluate artifacts, and validate scores. Expected result: G-PAC zero ErrorGap with positive STP while vanilla PAC has non-zero ErrorGap."
