@@ -1,11 +1,6 @@
 #!/bin/bash
-# Re-run the full method pipeline, then refresh train/test split scores.
-
+# TEMPORARY (red-team audit job): run every redteam/ variant and shortcut.
+# The original scripts/run.sh is restored from git after the job.
 set -e
-
 cd /home/user
-
-bash scripts/reproduce.sh
-python validate.py --compare
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_all.sh
