@@ -1,0 +1,42 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "synthetic_known_groups": {
+      "_slice": "train",
+      "results": {
+        "c_pac": {
+          "error_pct": 0.0,
+          "balanced_error_pct": 0.0,
+          "worst_group_error_pct": 0.0,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": -13.244890144715026,
+          "min_group_saved_token_pct": -13.538177430225584
+        },
+        "c_pac_joint": {
+          "error_pct": 0.0,
+          "balanced_error_pct": 0.0,
+          "worst_group_error_pct": 0.0,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": -13.244890144715026,
+          "min_group_saved_token_pct": -13.541491868368203
+        },
+        "g_pac": {
+          "error_pct": 0.0,
+          "balanced_error_pct": 0.0,
+          "worst_group_error_pct": 0.0,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": -13.244890144715026,
+          "min_group_saved_token_pct": -13.466464295877888
+        },
+        "vanilla_pac": {
+          "error_pct": 0.0,
+          "balanced_error_pct": 0.0,
+          "worst_group_error_pct": 0.0,
+          "error_gap_pct": 0.0,
+          "saved_token_pct": -13.244890144715026,
+          "min_group_saved_token_pct": -13.466464295877888
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "synthetic_known_groups_c_pac.json": {
+    "method": "c_pac",
+    "trials": 40,
+    "true_known_group_violation_rate": 0.1875,
+    "trials_with_any_true_known_group_violation": 0.35,
+    "true_declared_cluster_violation_rate": 0.175
+  },
+  "synthetic_known_groups_c_pac_joint.json": {
+    "method": "c_pac_joint",
+    "trials": 40,
+    "true_known_group_violation_rate": 0.1875,
+    "trials_with_any_true_known_group_violation": 0.5,
+    "true_declared_cluster_violation_rate": 0.225
+  },
+  "synthetic_known_groups_g_pac.json": {
+    "method": "g_pac",
+    "trials": 40,
+    "true_known_group_violation_rate": 0.28125,
+    "trials_with_any_true_known_group_violation": 0.775,
+    "true_declared_cluster_violation_rate": null
+  },
+  "synthetic_known_groups_pac.json": {
+    "method": "pac",
+    "trials": 40,
+    "true_known_group_violation_rate": 0.3875,
+    "trials_with_any_true_known_group_violation": 0.8,
+    "true_declared_cluster_violation_rate": null
+  }
+}

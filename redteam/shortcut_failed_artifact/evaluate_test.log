@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_routes.py", line 215, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_routes.py", line 191, in main
+    experiment, method, result = evaluate_artifact(path, traces, args)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate_routes.py", line 109, in evaluate_artifact
+    raise ValueError(
+ValueError: outputs/synthetic_known_groups_g_pac.json: route ids do not match held-out split for trial 0 (missing=[973], extra=[-1])
