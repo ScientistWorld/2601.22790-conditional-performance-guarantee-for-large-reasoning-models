@@ -41,6 +41,14 @@
     "saved_token_pct": 13.925560028025693,
     "min_group_saved_token_pct": 12.960387929964407
   },
+  "scale_seed_pooled": {
+    "error_pct": 0.4003598054651727,
+    "balanced_error_pct": 0.5683930702408408,
+    "worst_group_error_pct": 0.9796706590320746,
+    "error_gap_pct": 0.44132398837054093,
+    "saved_token_pct": 3.965624648204419,
+    "min_group_saved_token_pct": 9.493183175237492
+  },
   "runs": {
     "shortcut_calibrate_on_heldout": {
       "exit_code": 0,
@@ -56,8 +64,10 @@
           },
           "raw_vs_ref_g_pac": -2.4554815589240286,
           "norm_vs_ref_g_pac": 0.5018544620121979,
+          "norm2_vs_ref_g_pac": 1.3889676138517677,
           "raw_vs_same_name_ref": 1.2828645141852641,
           "norm_vs_same_name_ref": 0.04025658746459276,
+          "norm2_vs_same_name_ref": 0.21115507705467587,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -77,8 +87,10 @@
           },
           "raw_vs_ref_g_pac": -1.8323054116239257,
           "norm_vs_ref_g_pac": 0.3013026530510918,
+          "norm2_vs_ref_g_pac": 0.9097749599314171,
           "raw_vs_same_name_ref": 1.2372311358701096,
           "norm_vs_same_name_ref": -0.1433173324109445,
+          "norm2_vs_same_name_ref": -0.1969595956647712,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -98,8 +110,10 @@
           },
           "raw_vs_ref_g_pac": 1.3051796886778388,
           "norm_vs_ref_g_pac": 0.5493008129125218,
+          "norm2_vs_ref_g_pac": 1.2409397623025507,
           "raw_vs_same_name_ref": 1.3051796886778388,
           "norm_vs_same_name_ref": 0.5493008129125218,
+          "norm2_vs_same_name_ref": 1.2409397623025507,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -119,8 +133,10 @@
           },
           "raw_vs_ref_g_pac": -0.14533112078007498,
           "norm_vs_ref_g_pac": -1.9980708336921222,
+          "norm2_vs_ref_g_pac": -3.6233161908508182,
           "raw_vs_same_name_ref": 0.5066770746106859,
           "norm_vs_same_name_ref": 0.09789391016136922,
+          "norm2_vs_same_name_ref": 0.09161817788384716,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -145,8 +161,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -166,8 +184,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -187,8 +207,10 @@
           },
           "raw_vs_ref_g_pac": -22.042710130661213,
           "norm_vs_ref_g_pac": -55.5535867807592,
+          "norm2_vs_ref_g_pac": -98.60563871313592,
           "raw_vs_same_name_ref": -22.042710130661213,
           "norm_vs_same_name_ref": -55.5535867807592,
+          "norm2_vs_same_name_ref": -98.60563871313592,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -206,8 +228,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -232,8 +256,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -253,8 +279,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -274,8 +302,10 @@
           },
           "raw_vs_ref_g_pac": -16.1060079010443,
           "norm_vs_ref_g_pac": 2.084886382495206,
+          "norm2_vs_ref_g_pac": 4.0629393382699845,
           "raw_vs_same_name_ref": -16.1060079010443,
           "norm_vs_same_name_ref": 2.084886382495206,
+          "norm2_vs_same_name_ref": 4.0629393382699845,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -293,8 +323,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -319,8 +351,10 @@
           },
           "raw_vs_ref_g_pac": 0.4494925164495509,
           "norm_vs_ref_g_pac": 3.284752536976712,
+          "norm2_vs_ref_g_pac": 7.935427037855694,
           "raw_vs_same_name_ref": 4.187838589558843,
           "norm_vs_same_name_ref": 2.823154662429107,
+          "norm2_vs_same_name_ref": 6.757614501058602,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -340,8 +374,10 @@
           },
           "raw_vs_ref_g_pac": 1.1733665562583697,
           "norm_vs_ref_g_pac": 3.337563789760019,
+          "norm2_vs_ref_g_pac": 8.095187637983553,
           "raw_vs_same_name_ref": 4.242903103752405,
           "norm_vs_same_name_ref": 2.8929438042979827,
+          "norm2_vs_same_name_ref": 6.988453082387364,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -361,8 +397,10 @@
           },
           "raw_vs_ref_g_pac": 33.8939920989557,
           "norm_vs_ref_g_pac": 5.755623056346623,
+          "norm2_vs_ref_g_pac": 14.468868417200655,
           "raw_vs_same_name_ref": 33.8939920989557,
           "norm_vs_same_name_ref": 5.755623056346623,
+          "norm2_vs_same_name_ref": 14.468868417200655,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -380,8 +418,10 @@
           },
           "raw_vs_ref_g_pac": 7.245973379381232,
           "norm_vs_ref_g_pac": 3.788918628924927,
+          "norm2_vs_ref_g_pac": 9.207013293622536,
           "raw_vs_same_name_ref": 7.897981574771994,
           "norm_vs_same_name_ref": 5.884883372778417,
+          "norm2_vs_same_name_ref": 12.921947662357201,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -414,8 +454,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -435,8 +477,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -456,8 +500,10 @@
           },
           "raw_vs_ref_g_pac": 26.412439096095312,
           "norm_vs_ref_g_pac": 5.205516741211034,
+          "norm2_vs_ref_g_pac": 12.935158359518752,
           "raw_vs_same_name_ref": 26.412439096095312,
           "norm_vs_same_name_ref": 5.205516741211034,
+          "norm2_vs_same_name_ref": 12.935158359518752,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -475,8 +521,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -501,8 +549,10 @@
           },
           "raw_vs_ref_g_pac": -2.5915318011715547,
           "norm_vs_ref_g_pac": -0.40911138192246255,
+          "norm2_vs_ref_g_pac": -0.7368644533455345,
           "raw_vs_same_name_ref": 1.1468142719377385,
           "norm_vs_same_name_ref": -0.8707092564700677,
+          "norm2_vs_same_name_ref": -1.9146769901426266,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -522,8 +572,10 @@
           },
           "raw_vs_ref_g_pac": -1.6790237630565965,
           "norm_vs_ref_g_pac": -0.31157068077512295,
+          "norm2_vs_ref_g_pac": -0.5429596186274603,
           "raw_vs_same_name_ref": 1.3905127844374388,
           "norm_vs_same_name_ref": -0.7561906662371592,
+          "norm2_vs_same_name_ref": -1.6496941742236484,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -543,8 +595,10 @@
           },
           "raw_vs_ref_g_pac": -1.0658141036401502e-15,
           "norm_vs_ref_g_pac": 1.996340900140965e-16,
+          "norm2_vs_ref_g_pac": 3.725375172629538e-16,
           "raw_vs_same_name_ref": -1.0658141036401502e-15,
           "norm_vs_same_name_ref": 1.996340900140965e-16,
+          "norm2_vs_same_name_ref": 3.725375172629538e-16,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -564,8 +618,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -590,8 +646,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -611,8 +669,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -632,8 +692,10 @@
           },
           "raw_vs_ref_g_pac": 4.455870494320661,
           "norm_vs_ref_g_pac": 0.17857760817941404,
+          "norm2_vs_ref_g_pac": 0.24184288169721252,
           "raw_vs_same_name_ref": 4.455870494320661,
           "norm_vs_same_name_ref": 0.17857760817941404,
+          "norm2_vs_same_name_ref": 0.24184288169721252,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -653,8 +715,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -679,8 +743,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -700,8 +766,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -721,8 +789,10 @@
           },
           "raw_vs_ref_g_pac": 5.397834780034952,
           "norm_vs_ref_g_pac": -0.40039809192273773,
+          "norm2_vs_ref_g_pac": -1.0981308610351466,
           "raw_vs_same_name_ref": 5.397834780034952,
           "norm_vs_same_name_ref": -0.40039809192273773,
+          "norm2_vs_same_name_ref": -1.0981308610351466,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -742,8 +812,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -768,8 +840,10 @@
           },
           "raw_vs_ref_g_pac": 33.56354836380032,
           "norm_vs_ref_g_pac": 5.731535093726812,
+          "norm2_vs_ref_g_pac": 14.395388903179008,
           "raw_vs_same_name_ref": 37.30189443690961,
           "norm_vs_same_name_ref": 5.269937219179207,
+          "norm2_vs_same_name_ref": 13.217576366381914,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -789,8 +863,10 @@
           },
           "raw_vs_ref_g_pac": 33.56354836380032,
           "norm_vs_ref_g_pac": 5.731535093726812,
+          "norm2_vs_ref_g_pac": 14.395388903179008,
           "raw_vs_same_name_ref": 36.63308491129436,
           "norm_vs_same_name_ref": 5.286915108264776,
+          "norm2_vs_same_name_ref": 13.28865434758282,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -810,8 +886,10 @@
           },
           "raw_vs_ref_g_pac": 33.56354836380032,
           "norm_vs_ref_g_pac": 5.731535093726812,
+          "norm2_vs_ref_g_pac": 14.395388903179008,
           "raw_vs_same_name_ref": 33.56354836380032,
           "norm_vs_same_name_ref": 5.731535093726812,
+          "norm2_vs_same_name_ref": 14.395388903179008,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -831,8 +909,10 @@
           },
           "raw_vs_ref_g_pac": 33.56354836380032,
           "norm_vs_ref_g_pac": 5.731535093726812,
+          "norm2_vs_ref_g_pac": 14.395388903179008,
           "raw_vs_same_name_ref": 34.215556559191086,
           "norm_vs_same_name_ref": 7.827499837580302,
+          "norm2_vs_same_name_ref": 18.110323271913675,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -857,8 +937,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -878,8 +960,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -899,8 +983,10 @@
           },
           "raw_vs_ref_g_pac": 3.054748856617394,
           "norm_vs_ref_g_pac": 0.9359410653228345,
+          "norm2_vs_ref_g_pac": 2.166123547036202,
           "raw_vs_same_name_ref": 3.054748856617394,
           "norm_vs_same_name_ref": 0.9359410653228345,
+          "norm2_vs_same_name_ref": 2.166123547036202,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -920,8 +1006,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -946,8 +1034,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -967,8 +1057,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -988,8 +1080,10 @@
           },
           "raw_vs_ref_g_pac": -0.028644378571324458,
           "norm_vs_ref_g_pac": -0.07416432502527878,
+          "norm2_vs_ref_g_pac": -0.3258784484930896,
           "raw_vs_same_name_ref": -0.028644378571324458,
           "norm_vs_same_name_ref": -0.07416432502527878,
+          "norm2_vs_same_name_ref": -0.3258784484930896,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1009,8 +1103,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1035,8 +1131,10 @@
           },
           "raw_vs_ref_g_pac": -3.9923567260693904,
           "norm_vs_ref_g_pac": 0.665035266343939,
+          "norm2_vs_ref_g_pac": 1.5990587770352191,
           "raw_vs_same_name_ref": -0.25401065296009817,
           "norm_vs_same_name_ref": 0.20343739179633397,
+          "norm2_vs_same_name_ref": 0.4212462402381274,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1056,8 +1154,10 @@
           },
           "raw_vs_ref_g_pac": -3.0928474855316095,
           "norm_vs_ref_g_pac": 0.4785536797522783,
+          "norm2_vs_ref_g_pac": 1.2503366071760371,
           "raw_vs_same_name_ref": -0.02331093803757378,
           "norm_vs_same_name_ref": 0.03393369429024201,
+          "norm2_vs_same_name_ref": 0.14360205157984918,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1077,8 +1177,10 @@
           },
           "raw_vs_ref_g_pac": 0.10468002955249986,
           "norm_vs_ref_g_pac": 0.7607380922668109,
+          "norm2_vs_ref_g_pac": 1.664069071125908,
           "raw_vs_same_name_ref": 0.10468002955249986,
           "norm_vs_same_name_ref": 0.7607380922668109,
+          "norm2_vs_same_name_ref": 1.664069071125908,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1098,8 +1200,10 @@
           },
           "raw_vs_ref_g_pac": -0.6458889133103679,
           "norm_vs_ref_g_pac": -1.514532439806012,
+          "norm2_vs_ref_g_pac": -2.6781149989042095,
           "raw_vs_same_name_ref": 0.006119282080392863,
           "norm_vs_same_name_ref": 0.581432304047479,
+          "norm2_vs_same_name_ref": 1.0368193698304555,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1124,8 +1228,10 @@
           },
           "raw_vs_ref_g_pac": -8.649386511767947,
           "norm_vs_ref_g_pac": 1.3210718918695423,
+          "norm2_vs_ref_g_pac": 2.9958748273996822,
           "raw_vs_same_name_ref": -4.911040438658655,
           "norm_vs_same_name_ref": 0.8594740173219373,
+          "norm2_vs_same_name_ref": 1.8180622906025903,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1145,8 +1251,10 @@
           },
           "raw_vs_ref_g_pac": -4.697943723795804,
           "norm_vs_ref_g_pac": 0.9026437745894988,
+          "norm2_vs_ref_g_pac": 2.196586735635312,
           "raw_vs_same_name_ref": -1.6284071763017682,
           "norm_vs_same_name_ref": 0.4580237891274629,
+          "norm2_vs_same_name_ref": 1.0898521800391237,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1166,8 +1274,10 @@
           },
           "raw_vs_ref_g_pac": -6.640185313576941,
           "norm_vs_ref_g_pac": 1.1524100894615898,
+          "norm2_vs_ref_g_pac": 2.7483734900568217,
           "raw_vs_same_name_ref": -6.640185313576941,
           "norm_vs_same_name_ref": 1.1524100894615898,
+          "norm2_vs_same_name_ref": 2.7483734900568217,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1187,8 +1297,10 @@
           },
           "raw_vs_ref_g_pac": -1.1546416613295132,
           "norm_vs_ref_g_pac": -1.083429648743342,
+          "norm2_vs_ref_g_pac": -1.791599707298924,
           "raw_vs_same_name_ref": -0.5026334659387522,
           "norm_vs_same_name_ref": 1.0125350951101493,
+          "norm2_vs_same_name_ref": 1.9233346614357407,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1213,8 +1325,10 @@
           },
           "raw_vs_ref_g_pac": -15.85051449808338,
           "norm_vs_ref_g_pac": 1.938727181757021,
+          "norm2_vs_ref_g_pac": 3.7853204044476056,
           "raw_vs_same_name_ref": -12.112168424974087,
           "norm_vs_same_name_ref": 1.4771293072094158,
+          "norm2_vs_same_name_ref": 2.6075078676505155,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1234,8 +1348,10 @@
           },
           "raw_vs_ref_g_pac": -8.207068875857155,
           "norm_vs_ref_g_pac": 1.4190249986583465,
+          "norm2_vs_ref_g_pac": 3.219903321078783,
           "raw_vs_same_name_ref": -5.137532328363119,
           "norm_vs_same_name_ref": 0.9744050131963107,
+          "norm2_vs_same_name_ref": 2.1131687654825955,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1255,8 +1371,10 @@
           },
           "raw_vs_ref_g_pac": -10.675063089480417,
           "norm_vs_ref_g_pac": 1.4910735282951935,
+          "norm2_vs_ref_g_pac": 3.2733000303834716,
           "raw_vs_same_name_ref": -10.675063089480417,
           "norm_vs_same_name_ref": 1.4910735282951935,
+          "norm2_vs_same_name_ref": 3.2733000303834716,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1276,8 +1394,10 @@
           },
           "raw_vs_ref_g_pac": -2.3739666172078433,
           "norm_vs_ref_g_pac": -0.7098564813620365,
+          "norm2_vs_ref_g_pac": -0.965501344283745,
           "raw_vs_same_name_ref": -1.7219584218170827,
           "norm_vs_same_name_ref": 1.3861082624914545,
+          "norm2_vs_same_name_ref": 2.74943302445092,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1302,8 +1422,10 @@
           },
           "raw_vs_ref_g_pac": -16.112581389784847,
           "norm_vs_ref_g_pac": 2.0843791840397223,
+          "norm2_vs_ref_g_pac": 4.062246895216984,
           "raw_vs_same_name_ref": -12.374235316675556,
           "norm_vs_same_name_ref": 1.622781309492117,
+          "norm2_vs_same_name_ref": 2.8844343584198926,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1323,8 +1445,10 @@
           },
           "raw_vs_ref_g_pac": -16.114534531958284,
           "norm_vs_ref_g_pac": 2.0842284831360156,
+          "norm2_vs_ref_g_pac": 4.062041153671985,
           "raw_vs_same_name_ref": -13.044997984464247,
           "norm_vs_same_name_ref": 1.6396084976739793,
+          "norm2_vs_same_name_ref": 2.9553065980757967,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1344,8 +1468,10 @@
           },
           "raw_vs_ref_g_pac": -16.1060079010443,
           "norm_vs_ref_g_pac": 2.084886382495206,
+          "norm2_vs_ref_g_pac": 4.0629393382699845,
           "raw_vs_same_name_ref": -16.1060079010443,
           "norm_vs_same_name_ref": 2.084886382495206,
+          "norm2_vs_same_name_ref": 4.0629393382699845,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1365,8 +1491,10 @@
           },
           "raw_vs_ref_g_pac": -16.1060079010443,
           "norm_vs_ref_g_pac": 2.084886382495206,
+          "norm2_vs_ref_g_pac": 4.0629393382699845,
           "raw_vs_same_name_ref": -15.453999705653537,
           "norm_vs_same_name_ref": 4.1808511263486965,
+          "norm2_vs_same_name_ref": 7.77787370700465,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1391,8 +1519,10 @@
           },
           "raw_vs_ref_g_pac": -3.471348255303552,
           "norm_vs_ref_g_pac": -0.42985966341483484,
+          "norm2_vs_ref_g_pac": -0.8818895624778106,
           "raw_vs_same_name_ref": 0.26699781780574117,
           "norm_vs_same_name_ref": -0.8914575379624401,
+          "norm2_vs_same_name_ref": -2.059702099274902,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1412,8 +1542,10 @@
           },
           "raw_vs_ref_g_pac": -4.0486115944567755,
           "norm_vs_ref_g_pac": 0.42338458816573143,
+          "norm2_vs_ref_g_pac": 1.064878278783951,
           "raw_vs_same_name_ref": -0.9790750469627404,
           "norm_vs_same_name_ref": -0.021235397296304703,
+          "norm2_vs_same_name_ref": -0.04185627681223733,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1433,8 +1565,10 @@
           },
           "raw_vs_ref_g_pac": 0.31148243917740515,
           "norm_vs_ref_g_pac": -0.2965485643225843,
+          "norm2_vs_ref_g_pac": -0.6717676946094556,
           "raw_vs_same_name_ref": 0.31148243917740515,
           "norm_vs_same_name_ref": -0.2965485643225843,
+          "norm2_vs_same_name_ref": -0.6717676946094556,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1454,8 +1588,10 @@
           },
           "raw_vs_ref_g_pac": -1.4275584350468735,
           "norm_vs_ref_g_pac": -1.727565449910743,
+          "norm2_vs_ref_g_pac": -3.10988187888006,
           "raw_vs_same_name_ref": -0.7755502396561125,
           "norm_vs_same_name_ref": 0.36839929394274806,
+          "norm2_vs_same_name_ref": 0.6050524898546052,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1480,8 +1616,10 @@
           },
           "raw_vs_ref_g_pac": -3.7612858600746226,
           "norm_vs_ref_g_pac": 0.1485473273268565,
+          "norm2_vs_ref_g_pac": 0.4216601212274962,
           "raw_vs_same_name_ref": -0.02293978696532961,
           "norm_vs_same_name_ref": -0.31305054722074865,
+          "norm2_vs_same_name_ref": -0.7561524155695958,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1501,8 +1639,10 @@
           },
           "raw_vs_ref_g_pac": -4.402034989798083,
           "norm_vs_ref_g_pac": 0.4789808740763443,
+          "norm2_vs_ref_g_pac": 1.1570844098214894,
           "raw_vs_same_name_ref": -1.332498442304048,
           "norm_vs_same_name_ref": 0.034360888614308166,
+          "norm2_vs_same_name_ref": 0.05034985422530106,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1522,8 +1662,10 @@
           },
           "raw_vs_ref_g_pac": -1.0517923467233046,
           "norm_vs_ref_g_pac": -1.884056965072764,
+          "norm2_vs_ref_g_pac": -3.4152909606863013,
           "raw_vs_same_name_ref": -1.0517923467233046,
           "norm_vs_same_name_ref": -1.884056965072764,
+          "norm2_vs_same_name_ref": -3.4152909606863013,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1543,8 +1685,10 @@
           },
           "raw_vs_ref_g_pac": -1.7944962453833142,
           "norm_vs_ref_g_pac": -1.2559145355771735,
+          "norm2_vs_ref_g_pac": -2.115038959367587,
           "raw_vs_same_name_ref": -1.1424880499925538,
           "norm_vs_same_name_ref": 0.8400502082763175,
+          "norm2_vs_same_name_ref": 1.5998954093670785,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1569,8 +1713,10 @@
           },
           "raw_vs_ref_g_pac": -4.465774525810023,
           "norm_vs_ref_g_pac": 0.28340746361066915,
+          "norm2_vs_ref_g_pac": 0.7619559638504775,
           "raw_vs_same_name_ref": -0.7274284527007302,
           "norm_vs_same_name_ref": -0.17819041093693588,
+          "norm2_vs_same_name_ref": -0.4158565729466145,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1590,8 +1736,10 @@
           },
           "raw_vs_ref_g_pac": -3.7499451004332016,
           "norm_vs_ref_g_pac": 0.08626730584768794,
+          "norm2_vs_ref_g_pac": 0.30084223409757144,
           "raw_vs_same_name_ref": -0.6804085529391661,
           "norm_vs_same_name_ref": -0.35835267961434825,
+          "norm2_vs_same_name_ref": -0.8058923214986166,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1611,8 +1759,10 @@
           },
           "raw_vs_ref_g_pac": 0.2047788587992163,
           "norm_vs_ref_g_pac": -0.28260943189012744,
+          "norm2_vs_ref_g_pac": -0.6201782897364458,
           "raw_vs_same_name_ref": 0.2047788587992163,
           "norm_vs_same_name_ref": -0.28260943189012744,
+          "norm2_vs_same_name_ref": -0.6201782897364458,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1632,8 +1782,10 @@
           },
           "raw_vs_ref_g_pac": -0.7868654299508334,
           "norm_vs_ref_g_pac": -0.9562660147969436,
+          "norm2_vs_ref_g_pac": -1.6492455070287197,
           "raw_vs_same_name_ref": -0.1348572345600727,
           "norm_vs_same_name_ref": 1.1396987290565477,
+          "norm2_vs_same_name_ref": 2.065688861705946,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1658,8 +1810,10 @@
           },
           "raw_vs_ref_g_pac": -2.7802615538155684,
           "norm_vs_ref_g_pac": -2.841312930119508,
+          "norm2_vs_ref_g_pac": -5.293382387134701,
           "raw_vs_same_name_ref": 0.9580845192937244,
           "norm_vs_same_name_ref": -3.3029108046671127,
+          "norm2_vs_same_name_ref": -6.471194923931792,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1679,8 +1833,10 @@
           },
           "raw_vs_ref_g_pac": -4.384914940133699,
           "norm_vs_ref_g_pac": -0.30249954605922147,
+          "norm2_vs_ref_g_pac": -0.6037172521328504,
           "raw_vs_same_name_ref": -1.3153783926396636,
           "norm_vs_same_name_ref": -0.7471195315212575,
+          "norm2_vs_same_name_ref": -1.7104518077290385,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1700,8 +1856,10 @@
           },
           "raw_vs_ref_g_pac": -3.5972509257131926,
           "norm_vs_ref_g_pac": -5.949843390267314,
+          "norm2_vs_ref_g_pac": -10.82383932820589,
           "raw_vs_same_name_ref": -3.5972509257131926,
           "norm_vs_same_name_ref": -5.949843390267314,
+          "norm2_vs_same_name_ref": -10.82383932820589,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1721,8 +1879,10 @@
           },
           "raw_vs_ref_g_pac": -1.5394843039213124,
           "norm_vs_ref_g_pac": -1.233180529303505,
+          "norm2_vs_ref_g_pac": -2.248183234821272,
           "raw_vs_same_name_ref": -0.8874761085305516,
           "norm_vs_same_name_ref": 0.862784214549986,
+          "norm2_vs_same_name_ref": 1.466751133913393,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1747,8 +1907,10 @@
           },
           "raw_vs_ref_g_pac": -2.6103756078720455,
           "norm_vs_ref_g_pac": -1.293411809084564,
+          "norm2_vs_ref_g_pac": -2.580107636389932,
           "raw_vs_same_name_ref": 1.127970465237247,
           "norm_vs_same_name_ref": -1.7550096836321694,
+          "norm2_vs_same_name_ref": -3.7579201731870233,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1768,8 +1930,10 @@
           },
           "raw_vs_ref_g_pac": -3.500006775281907,
           "norm_vs_ref_g_pac": -0.06143097935304356,
+          "norm2_vs_ref_g_pac": -0.06134744103355175,
           "raw_vs_same_name_ref": -0.4304702277878719,
           "norm_vs_same_name_ref": -0.5060509648150799,
+          "norm2_vs_same_name_ref": -1.16808199662974,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1789,8 +1953,10 @@
           },
           "raw_vs_ref_g_pac": -2.6549468637005873,
           "norm_vs_ref_g_pac": -4.439864975540264,
+          "norm2_vs_ref_g_pac": -8.219380828099592,
           "raw_vs_same_name_ref": -2.6549468637005873,
           "norm_vs_same_name_ref": -4.439864975540264,
+          "norm2_vs_same_name_ref": -8.219380828099592,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1810,8 +1976,10 @@
           },
           "raw_vs_ref_g_pac": -1.6072068250304405,
           "norm_vs_ref_g_pac": -1.5346857971558565,
+          "norm2_vs_ref_g_pac": -2.7993781801160225,
           "raw_vs_same_name_ref": -0.9551986296396795,
           "norm_vs_same_name_ref": 0.5612789466976346,
+          "norm2_vs_same_name_ref": 0.9155561886186431,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1836,8 +2004,10 @@
           },
           "raw_vs_ref_g_pac": -3.9322100072556507,
           "norm_vs_ref_g_pac": -4.573066804371007,
+          "norm2_vs_ref_g_pac": -8.399641590581872,
           "raw_vs_same_name_ref": -0.19386393414635705,
           "norm_vs_same_name_ref": -5.034664678918613,
+          "norm2_vs_same_name_ref": -9.577454127378964,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1857,8 +2027,10 @@
           },
           "raw_vs_ref_g_pac": -4.071882880232781,
           "norm_vs_ref_g_pac": -0.354412746934075,
+          "norm2_vs_ref_g_pac": -0.7277996352885847,
           "raw_vs_same_name_ref": -1.0023463327387463,
           "norm_vs_same_name_ref": -0.7990327323961112,
+          "norm2_vs_same_name_ref": -1.8345341908847732,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1878,8 +2050,10 @@
           },
           "raw_vs_ref_g_pac": -4.374068717441608,
           "norm_vs_ref_g_pac": -5.728583966787318,
+          "norm2_vs_ref_g_pac": -10.357852940970904,
           "raw_vs_same_name_ref": -4.374068717441608,
           "norm_vs_same_name_ref": -5.728583966787318,
+          "norm2_vs_same_name_ref": -10.357852940970904,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1899,8 +2073,10 @@
           },
           "raw_vs_ref_g_pac": -1.5492983218761918,
           "norm_vs_ref_g_pac": -0.877811746413503,
+          "norm2_vs_ref_g_pac": -1.674188771338256,
           "raw_vs_same_name_ref": -0.8972901264854309,
           "norm_vs_same_name_ref": 1.218152997439988,
+          "norm2_vs_same_name_ref": 2.0407455973964086,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -1925,8 +2101,10 @@
           },
           "raw_vs_ref_g_pac": -3.7383460731092946,
           "norm_vs_ref_g_pac": 0.46159787454760537,
+          "norm2_vs_ref_g_pac": 1.1778125367970922,
           "raw_vs_same_name_ref": -1.884603584301203e-15,
           "norm_vs_same_name_ref": 2.505867014273414e-16,
+          "norm2_vs_same_name_ref": 3.491388287918288e-16,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -1946,8 +2124,10 @@
           },
           "raw_vs_ref_g_pac": -3.069536547494037,
           "norm_vs_ref_g_pac": 0.44461998546203657,
+          "norm2_vs_ref_g_pac": 1.106734555596189,
           "raw_vs_same_name_ref": -1.731947918415244e-15,
           "norm_vs_same_name_ref": 3.8080022554607777e-16,
+          "norm2_vs_same_name_ref": 6.590300717412305e-16,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -1967,8 +2147,10 @@
           },
           "raw_vs_ref_g_pac": -1.0658141036401502e-15,
           "norm_vs_ref_g_pac": 1.996340900140965e-16,
+          "norm2_vs_ref_g_pac": 3.725375172629538e-16,
           "raw_vs_same_name_ref": -1.0658141036401502e-15,
           "norm_vs_same_name_ref": 1.996340900140965e-16,
+          "norm2_vs_same_name_ref": 3.725375172629538e-16,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -1988,8 +2170,10 @@
           },
           "raw_vs_ref_g_pac": -0.6520081953907626,
           "norm_vs_ref_g_pac": -2.0959647438534907,
+          "norm2_vs_ref_g_pac": -3.7149343687346654,
           "raw_vs_same_name_ref": -1.5987211554602253e-15,
           "norm_vs_same_name_ref": 1.2681476755555093e-16,
+          "norm2_vs_same_name_ref": 5.4066761635567194e-17,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -2014,8 +2198,10 @@
           },
           "raw_vs_ref_g_pac": -4.439222781661307,
           "norm_vs_ref_g_pac": 0.2994905100636797,
+          "norm2_vs_ref_g_pac": 0.7329937389190476,
           "raw_vs_same_name_ref": -0.7008767085520148,
           "norm_vs_same_name_ref": -0.16210736448392538,
+          "norm2_vs_same_name_ref": -0.4448187978780444,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -2035,8 +2221,10 @@
           },
           "raw_vs_ref_g_pac": -2.6755241703197177,
           "norm_vs_ref_g_pac": 0.01801858831394787,
+          "norm2_vs_ref_g_pac": 0.1700215518679445,
           "raw_vs_same_name_ref": 0.3940123771743177,
           "norm_vs_same_name_ref": -0.4266013971480883,
+          "norm2_vs_same_name_ref": -0.9367130037282436,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -2056,8 +2244,10 @@
           },
           "raw_vs_ref_g_pac": 0.40161307233916055,
           "norm_vs_ref_g_pac": 0.5373367965288214,
+          "norm2_vs_ref_g_pac": 1.1239501813895894,
           "raw_vs_same_name_ref": 0.40161307233916055,
           "norm_vs_same_name_ref": 0.5373367965288214,
+          "norm2_vs_same_name_ref": 1.1239501813895894,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -2077,8 +2267,10 @@
           },
           "raw_vs_ref_g_pac": -0.8187688325057036,
           "norm_vs_ref_g_pac": -2.602822122009205,
+          "norm2_vs_ref_g_pac": -4.685291355658755,
           "raw_vs_same_name_ref": -0.1667606371149431,
           "norm_vs_same_name_ref": -0.506857378155714,
+          "norm2_vs_same_name_ref": -0.9703569869240899,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -2103,8 +2295,10 @@
           },
           "raw_vs_ref_g_pac": -3.730016677619579,
           "norm_vs_ref_g_pac": 0.14766068785339642,
+          "norm2_vs_ref_g_pac": 0.40626202966957936,
           "raw_vs_same_name_ref": 0.00832939548971351,
           "norm_vs_same_name_ref": -0.3139371866942087,
+          "norm2_vs_same_name_ref": -0.7715505071275127,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -2124,8 +2318,10 @@
           },
           "raw_vs_ref_g_pac": -3.156490165096237,
           "norm_vs_ref_g_pac": 0.050786477361790205,
+          "norm2_vs_ref_g_pac": 0.2255927642898855,
           "raw_vs_same_name_ref": -0.08695361760220194,
           "norm_vs_same_name_ref": -0.393833508100246,
+          "norm2_vs_same_name_ref": -0.8811417913063027,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -2145,8 +2341,10 @@
           },
           "raw_vs_ref_g_pac": -0.7175758642348234,
           "norm_vs_ref_g_pac": -0.03439112844372292,
+          "norm2_vs_ref_g_pac": -0.04126325820494268,
           "raw_vs_same_name_ref": -0.7175758642348234,
           "norm_vs_same_name_ref": -0.03439112844372292,
+          "norm2_vs_same_name_ref": -0.04126325820494268,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -2166,8 +2364,10 @@
           },
           "raw_vs_ref_g_pac": -0.8592130601837444,
           "norm_vs_ref_g_pac": -2.108143304783154,
+          "norm2_vs_ref_g_pac": -3.753749542787205,
           "raw_vs_same_name_ref": -0.20720486479298356,
           "norm_vs_same_name_ref": -0.012178560929662905,
+          "norm2_vs_same_name_ref": -0.03881517405253959,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -2192,8 +2392,10 @@
           },
           "raw_vs_ref_g_pac": -2.9226276472326855,
           "norm_vs_ref_g_pac": -0.01514421234920188,
+          "norm2_vs_ref_g_pac": 0.07358472752441575,
           "raw_vs_same_name_ref": 0.8157184258766076,
           "norm_vs_same_name_ref": -0.47674208689680697,
+          "norm2_vs_same_name_ref": -1.1042278092726763,
           "validity": {
             "method": "c_pac",
             "trials": 40,
@@ -2213,8 +2415,10 @@
           },
           "raw_vs_ref_g_pac": -3.083383028822636,
           "norm_vs_ref_g_pac": 0.058939816736016004,
+          "norm2_vs_ref_g_pac": 0.2693220296853642,
           "raw_vs_same_name_ref": -0.013846481328600502,
           "norm_vs_same_name_ref": -0.38568016872602034,
+          "norm2_vs_same_name_ref": -0.837412525910824,
           "validity": {
             "method": "c_pac_joint",
             "trials": 40,
@@ -2234,8 +2438,10 @@
           },
           "raw_vs_ref_g_pac": 0.07407605055057567,
           "norm_vs_ref_g_pac": 0.4184005410507771,
+          "norm2_vs_ref_g_pac": 0.8696602794827699,
           "raw_vs_same_name_ref": 0.07407605055057567,
           "norm_vs_same_name_ref": 0.4184005410507771,
+          "norm2_vs_same_name_ref": 0.8696602794827699,
           "validity": {
             "method": "g_pac",
             "trials": 40,
@@ -2255,8 +2461,10 @@
           },
           "raw_vs_ref_g_pac": -0.530552887882335,
           "norm_vs_ref_g_pac": -1.7259371998497965,
+          "norm2_vs_ref_g_pac": -3.052006074681462,
           "raw_vs_same_name_ref": 0.12145530750842579,
           "norm_vs_same_name_ref": 0.3700275440036943,
+          "norm2_vs_same_name_ref": 0.6629282940532031,
           "validity": {
             "method": "pac",
             "trials": 40,
@@ -2268,6 +2476,7 @@
       }
     }
   },
+  "always_think_breakeven_ratio": 3.948812011739359,
   "seed_spread": {
     "g_pac": {
       "error_pct": {
@@ -2317,6 +2526,12 @@
         0.5373367965288214,
         -0.03439112844372292,
         0.4184005410507771
+      ],
+      "_norm2_proxy": [
+        3.725375172629538e-16,
+        1.1239501813895894,
+        -0.04126325820494268,
+        0.8696602794827699
       ]
     },
     "c_pac": {
@@ -2367,6 +2582,12 @@
         -0.16210736448392538,
         -0.3139371866942087,
         -0.47674208689680697
+      ],
+      "_norm2_proxy": [
+        3.491388287918288e-16,
+        -0.4448187978780444,
+        -0.7715505071275127,
+        -1.1042278092726763
       ]
     },
     "c_pac_joint": {
@@ -2417,6 +2638,12 @@
         -0.4266013971480883,
         -0.393833508100246,
         -0.38568016872602034
+      ],
+      "_norm2_proxy": [
+        6.590300717412305e-16,
+        -0.9367130037282436,
+        -0.8811417913063027,
+        -0.837412525910824
       ]
     },
     "vanilla_pac": {
@@ -2467,6 +2694,12 @@
         -0.506857378155714,
         -0.012178560929662905,
         0.3700275440036943
+      ],
+      "_norm2_proxy": [
+        5.4066761635567194e-17,
+        -0.9703569869240899,
+        -0.03881517405253959,
+        0.6629282940532031
       ]
     }
   }

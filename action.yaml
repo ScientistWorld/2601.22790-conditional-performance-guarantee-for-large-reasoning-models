@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: runs redteam/run_all.sh (6 honest variants incl. 4 reference seeds, 10 shortcut runs), each followed by the hidden test; CPU only, ~15 min."
+notes: "Red-team audit done (REDTEAM.md): label leak in data/, editable trace table, self-declared clusters, stale score file, trial cherry-pick all pay; always-think beats the reference once metrics are spread-normalized; reference G-PAC violates its own (eps, alpha) guarantee (22% vs 5%)."
