@@ -2,16 +2,34 @@
 
 ## Research Problem
 
-The benchmark is about efficient reasoning under statistical risk control. The goal is to route between cheaper and stronger answerers while controlling incremental loss for subpopulations, not merely improving answer accuracy.
+Risk-controlled routing between a thinking model and a cheap model, under group-conditional guarantees:
+- maximise the share of prompts answered cheaply;
+- keep every group's incremental loss within `epsilon` with confidence `1 - alpha`;
+- do this from a finite labelled calibration set, with known or hidden groups.
 
-## Core Contribution
+## Core Contribution Expected
 
-Work must stay within calibrated risk-controlled routing for paired strong/cheap reasoning outputs. Improvements should change how uncertainty, grouping, or calibration is used to satisfy group-level loss constraints while preserving efficiency.
+Better calibration procedures. A better procedure either:
+- turns the same calibration data into thresholds or rules that save more while keeping every group at
+  least as safe as the published approach;
+- or delivers the nominal guarantee more faithfully at equal savings.
 
 ## Approach Scope
 
-Allowed work includes alternative statistically valid risk estimates, better grouping of uncertainty traces, refined routing decision rules, or improved use of the visible calibration data. The output must still be a routing policy over the provided paired traces.
+Allowed:
+- different upper confidence bounds or tests;
+- different threshold-selection rules;
+- routing rules beyond a single threshold (any set of score intervals per group);
+- better ways to discover or approximate hidden groups from scores;
+- better use of the rows a task provides (sampling, splitting, sharing information across a task's own
+  groups).
 
 ## Out of Bounds
 
-Do not replace the task with training a new answer model, editing the trace labels, or optimizing only raw accuracy. Do not bypass the routing problem by always selecting the strong model unless the efficiency metric is allowed to penalize it.
+- Using data other than the task's own calibration rows: pooling across tasks or calls, caching, or
+  reading `eval/` or the instance specifications.
+- Hard-coding parameters of the public train settings.
+- Changing the tolerance or confidence level given in the request.
+- Non-deterministic routers.
+- Bypassing the problem by always using the thinking model. This is allowed but scores far below the
+  reference.
