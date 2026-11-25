@@ -1,15 +1,14 @@
 #!/bin/bash
-# Estimated total download size: 0 GB
-# Estimated disk usage after generation: <1 MB
+# Estimated total download size: 0 GB (no external artifacts).
 #
-# This reproduction uses deterministic synthetic reasoning traces because the
-# paper's stored paired LLM outputs are not released. No external download is
-# required; this script regenerates the portable trace data.
+# The benchmark is fully synthetic: the public train instances are generated
+# by data/instance_family.py from a fixed public seed. This script rebuilds
+# them if they are missing (idempotent). Nothing is fetched from the network.
 
 set -e
 
 cd /home/user
 
-if [ ! -e data/synthetic_reasoning_traces.csv ]; then
-  python data/generate_synthetic_traces.py --output data/synthetic_reasoning_traces.csv --n 1200 --seed 260122790
+if [ ! -s data/instances_train.json ]; then
+  python3 data/instance_family.py --output data/instances_train.json
 fi

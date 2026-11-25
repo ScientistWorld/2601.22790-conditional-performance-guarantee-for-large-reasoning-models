@@ -1,251 +1,189 @@
 #!/usr/bin/env python3
-"""G-PAC and C-PAC calibration/routing on reasoning traces."""
+"""PAC, G-PAC and C-PAC routers (paper 2601.22790), request/response interface.
+
+Usage (called by the evaluators once per trial):
+
+    python3 method/gpac.py --router g_pac --request REQ.json --response RESP.json
+
+The request holds one calibration set per task (uncertainty scores, binary
+incremental losses, and -- when available -- group labels). For each task the
+router returns, per group, the score intervals routed to the cheap
+(non-thinking) model.
+
+Implemented exactly as in the paper:
+
+* Algorithm 1 (UCB via CLT with importance sampling): draw m = ceil(n / pi)
+  indices uniformly with replacement from the calibration rows, draw
+  xi ~ Bern(pi) for each, set Z_t = xi * loss / pi, and for every candidate
+  threshold u compute UCB(u) = mean(Z(u)) + z_{1-alpha} * sd(Z(u)) / sqrt(m),
+  where Z_t(u) = Z_t * 1{U_t <= u}. pi = 0.5 as in the paper's experiments.
+* Algorithm 2 (G-PAC): for each known group, the threshold is the largest
+  candidate u with UCB(u) <= epsilon; a group with no such u is routed to the
+  thinking model entirely. Deployment routes U <= u_j to the cheap model.
+* Vanilla PAC (baseline): the same calibration with a single group.
+* C-PAC (Section 3.2): cluster the scores with 1D k-means (k = 3) and
+  calibrate one threshold per learned cluster. ``c_pac`` uses disjoint
+  halves of the calibration set for clustering and for calibration (split
+  approach); ``c_pac_joint`` uses the same rows for both (joint approach).
+"""
 
 from __future__ import annotations
 
 import argparse
-import csv
+import bisect
 import json
 import math
 import random
-from collections import defaultdict
-from pathlib import Path
 from statistics import NormalDist
 
-STANDARD_NORMAL = NormalDist()
+ALL_KEY = "*"
+PI = 0.5
+N_CLUSTERS = 3
 
 
-def read_traces(path: Path) -> list[dict]:
-    with path.open() as f:
-        rows = list(csv.DictReader(f))
-    for row in rows:
-        row["id"] = int(row["id"])
-        row["uncertainty"] = float(row["uncertainty"])
-        row["incremental_loss"] = float(row["incremental_loss"])
-        row["thinking_tokens"] = float(row["thinking_tokens"])
-        row["nonthinking_tokens"] = float(row["nonthinking_tokens"])
-    return rows
+# --------------------------------------------------------------------------- Algorithm 1 + Eq. (2)
 
 
-def draw_importance_samples(rows: list[dict], pi: float, seed: int) -> list[tuple[dict, float]]:
-    """Draw the paper's importance-sampling variables for one calibration set."""
-    if not rows:
-        return []
-    rng = random.Random(seed)
-    m = max(1, int(math.ceil(len(rows) / pi)))
+def paper_threshold(us: list[float], losses: list[int], eps: float, alpha: float, rng: random.Random, pi: float = PI) -> float:
+    """Largest candidate threshold whose importance-sampled CLT UCB is <= eps (-1 if none)."""
+    n = len(us)
+    if n == 0:
+        return -1.0
+    m = int(math.ceil(n / pi))
+    rand = rng.random
     samples = []
     for _ in range(m):
-        row = rows[rng.randrange(len(rows))]
-        xi = 1.0 if rng.random() < pi else 0.0
-        samples.append((row, xi))
-    return samples
-
-
-def ucb_for_threshold(samples: list[tuple[dict, float]], threshold: float, alpha: float, pi: float) -> float:
-    values = [
-        row["incremental_loss"] * (xi / pi) * (1.0 if row["uncertainty"] <= threshold else 0.0)
-        for row, xi in samples
-    ]
-    if not values:
-        return 0.0
-    mean = sum(values) / len(values)
-    if len(values) == 1:
-        return mean
-    var = sum((v - mean) ** 2 for v in values) / (len(values) - 1)
-    z_alpha = STANDARD_NORMAL.inv_cdf(1.0 - alpha)
-    return mean + z_alpha * math.sqrt(var) / math.sqrt(len(values))
-
-
-def candidate_thresholds(rows: list[dict]) -> list[float]:
-    values = sorted({row["uncertainty"] for row in rows})
-    return [-1.0] + values + [1.0]
-
-
-def calibrate_threshold(rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[float, float]:
-    samples = draw_importance_samples(rows, pi, seed)
+        i = int(rand() * n)
+        if i >= n:
+            i = n - 1
+        z = losses[i] / pi if rand() < pi else 0.0
+        samples.append((us[i], z))
+    samples.sort(key=lambda s: s[0])
+    zq = NormalDist().inv_cdf(1.0 - alpha)
+    candidates = sorted(set(us))
+    candidates.append(1.0)
     best = -1.0
-    best_ucb = 0.0
-    for threshold in candidate_thresholds(rows):
-        ucb = ucb_for_threshold(samples, threshold, alpha, pi)
-        if ucb <= epsilon and threshold >= best:
-            best = threshold
-            best_ucb = ucb
-    return best, best_ucb
+    s1 = s2 = 0.0
+    k = 0
+    for c in candidates:
+        while k < m and samples[k][0] <= c:
+            v = samples[k][1]
+            s1 += v
+            s2 += v * v
+            k += 1
+        mean = s1 / m
+        var = (s2 - m * mean * mean) / (m - 1) if m > 1 else 0.0
+        if var < 0.0:
+            var = 0.0
+        if mean + zq * math.sqrt(var / m) <= eps:
+            best = c
+    return best
 
 
-def split(rows: list[dict], cal_size: int, seed: int) -> tuple[list[dict], list[dict]]:
-    shuffled = list(rows)
-    random.Random(seed).shuffle(shuffled)
-    return shuffled[:cal_size], shuffled[cal_size:]
+def threshold_rule(threshold: float) -> list[list[float]]:
+    return [[0.0, min(1.0, threshold)]] if threshold >= 0.0 else []
 
 
-def group_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[dict, dict]:
-    by_group: dict[str, list[dict]] = defaultdict(list)
-    for row in cal_rows:
-        by_group[row["group"]].append(row)
-    thresholds = {}
-    ucbs = {}
-    for offset, (group, rows) in enumerate(sorted(by_group.items())):
-        thresholds[group], ucbs[group] = calibrate_threshold(rows, epsilon, alpha, pi, seed + 7919 * offset)
-    return thresholds, ucbs
+# --------------------------------------------------------------------------- C-PAC clustering
 
 
-def global_threshold(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, seed: int) -> tuple[float, float]:
-    return calibrate_threshold(cal_rows, epsilon, alpha, pi, seed)
-
-
-def one_dim_kmeans(values: list[float], k: int, iterations: int = 50) -> list[float]:
-    ordered = sorted(values)
-    centers = [ordered[int((i + 0.5) * len(ordered) / k)] for i in range(k)]
+def kmeans_1d(values: list[float], k: int, iterations: int = 100) -> list[float]:
+    """Lloyd's algorithm in one dimension (quantile initialisation)."""
+    xs = sorted(values)
+    n = len(xs)
+    if n == 0:
+        return [0.5] * k
+    prefix = [0.0]
+    for x in xs:
+        prefix.append(prefix[-1] + x)
+    centers = [xs[min(n - 1, int((i + 0.5) * n / k))] for i in range(k)]
     for _ in range(iterations):
-        buckets = [[] for _ in range(k)]
-        for v in values:
-            idx = min(range(k), key=lambda i: abs(v - centers[i]))
-            buckets[idx].append(v)
-        new_centers = [sum(b) / len(b) if b else centers[i] for i, b in enumerate(buckets)]
-        if max(abs(a - b) for a, b in zip(centers, new_centers)) < 1e-9:
+        centers.sort()
+        bounds = [(centers[i] + centers[i + 1]) / 2.0 for i in range(k - 1)]
+        cuts = [0] + [bisect.bisect_right(xs, b) for b in bounds] + [n]
+        new = []
+        for i in range(k):
+            lo, hi = cuts[i], cuts[i + 1]
+            new.append((prefix[hi] - prefix[lo]) / (hi - lo) if hi > lo else centers[i])
+        if max(abs(a - b) for a, b in zip(centers, new)) < 1e-12:
+            centers = new
             break
-        centers = new_centers
+        centers = new
     return sorted(centers)
 
 
-def cluster_label(value: float, centers: list[float]) -> str:
-    idx = min(range(len(centers)), key=lambda i: abs(value - centers[i]))
-    return f"cluster_{idx}"
+def cluster_index(u: float, centers: list[float]) -> int:
+    return min(range(len(centers)), key=lambda i: abs(u - centers[i]))
 
 
-def assign_clusters(rows: list[dict], centers: list[float]) -> list[dict]:
-    clustered = []
-    for row in rows:
-        new_row = dict(row)
-        new_row["group"] = cluster_label(row["uncertainty"], centers)
-        clustered.append(new_row)
-    return clustered
+def clustered_rule(us, losses, eps, alpha, rng, joint: bool) -> list[list[float]]:
+    n = len(us)
+    order = list(range(n))
+    if joint:
+        cluster_rows = calib_rows = order
+    else:
+        rng.shuffle(order)
+        half = n // 2
+        cluster_rows, calib_rows = order[:half], order[half:]
+    centers = kmeans_1d([us[i] for i in cluster_rows], N_CLUSTERS)
+    by_cluster: list[tuple[list[float], list[int]]] = [([], []) for _ in centers]
+    for i in calib_rows:
+        c = cluster_index(us[i], centers)
+        by_cluster[c][0].append(us[i])
+        by_cluster[c][1].append(losses[i])
+    bounds = [0.0] + [(centers[i] + centers[i + 1]) / 2.0 for i in range(len(centers) - 1)] + [1.0]
+    rule = []
+    for c, (cu, cl) in enumerate(by_cluster):
+        u_c = paper_threshold(cu, cl, eps, alpha, rng)
+        lo, hi = bounds[c], bounds[c + 1]
+        if u_c >= lo:
+            rule.append([lo, min(hi, u_c)])
+    return rule
 
 
-def clustered_thresholds(cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int) -> tuple[dict, dict, list[float]]:
-    """C-PAC with disjoint clustering and calibration subsets.
-
-    The paper gives exact learned-group coverage for sample splitting. We use
-    half of the calibration rows to learn 1D uncertainty clusters and the other
-    half to calibrate thresholds for those learned groups.
-    """
-    cluster_rows, threshold_rows = split(cal_rows, max(1, len(cal_rows) // 2), seed)
-    centers = one_dim_kmeans([r["uncertainty"] for r in cluster_rows], k)
-    clustered = assign_clusters(threshold_rows, centers)
-    thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
-    for idx in range(k):
-        group = f"cluster_{idx}"
-        thresholds.setdefault(group, -1.0)
-        ucbs.setdefault(group, 0.0)
-    return thresholds, ucbs, centers
+# --------------------------------------------------------------------------- routers
 
 
-def clustered_thresholds_joint(
-    cal_rows: list[dict], epsilon: float, alpha: float, pi: float, k: int, seed: int
-) -> tuple[dict, dict, list[float]]:
-    """C-PAC with joint clustering and calibration on the same rows.
+def route_task(router: str, task: dict, alpha: float) -> dict:
+    eps = float(task["epsilon"])
+    seed = int(task["seed"])
+    us = [float(u) for u in task["uncertainty"]]
+    losses = [int(x) for x in task["loss"]]
+    groups = task.get("groups")
+    keys = list(groups) if groups is not None else [ALL_KEY]
 
-    This matches the paper's sample-efficient learned-partition variant. The
-    theoretical guarantee includes an additional partition-gap term; the
-    evaluator measures the resulting empirical conditional gap directly.
-    """
-    centers = one_dim_kmeans([r["uncertainty"] for r in cal_rows], k)
-    clustered = assign_clusters(cal_rows, centers)
-    thresholds, ucbs = group_thresholds(clustered, epsilon, alpha, pi, seed)
-    for idx in range(k):
-        group = f"cluster_{idx}"
-        thresholds.setdefault(group, -1.0)
-        ucbs.setdefault(group, 0.0)
-    return thresholds, ucbs, centers
-
-
-def make_routes(test_rows: list[dict], method: str, threshold_info: dict) -> list[dict]:
-    routes = []
-    for row in test_rows:
-        if method == "pac":
-            group_key = "all"
-            threshold = threshold_info["threshold"]
-        elif method == "g_pac":
-            group_key = row["group"]
-            threshold = threshold_info["thresholds"].get(group_key, -1.0)
-        elif method in {"c_pac", "c_pac_joint"}:
-            group_key = cluster_label(row["uncertainty"], threshold_info["centers"])
-            threshold = threshold_info["thresholds"].get(group_key, -1.0)
-        else:
-            raise ValueError(method)
-        use_nonthinking = row["uncertainty"] <= threshold
-        routes.append(
-            {
-                "id": row["id"],
-                "true_group": row["group"],
-                "routing_group": group_key,
-                "uncertainty": row["uncertainty"],
-                "threshold": threshold,
-                "used_model": "nonthinking" if use_nonthinking else "thinking",
-                "incremental_loss": row["incremental_loss"] if use_nonthinking else 0.0,
-                "thinking_tokens": row["thinking_tokens"],
-                "nonthinking_tokens": row["nonthinking_tokens"],
-            }
-        )
-    return routes
-
-
-def run_method(rows: list[dict], method: str, args: argparse.Namespace) -> dict:
-    trials = []
-    for t in range(args.trials):
-        cal_rows, test_rows = split(rows, args.cal_size, args.seed + t)
-        sample_seed = args.seed + 104729 * (t + 1)
-        if method == "pac":
-            threshold, ucb = global_threshold(cal_rows, args.epsilon, args.alpha, args.pi, sample_seed)
-            info = {"threshold": threshold, "ucb": ucb}
-        elif method == "g_pac":
-            thresholds, ucbs = group_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, sample_seed)
-            info = {"thresholds": thresholds, "ucbs": ucbs}
-        elif method == "c_pac":
-            thresholds, ucbs, centers = clustered_thresholds(cal_rows, args.epsilon, args.alpha, args.pi, args.clusters, sample_seed)
-            info = {"thresholds": thresholds, "ucbs": ucbs, "centers": centers}
-        elif method == "c_pac_joint":
-            thresholds, ucbs, centers = clustered_thresholds_joint(
-                cal_rows, args.epsilon, args.alpha, args.pi, args.clusters, sample_seed
-            )
-            info = {"thresholds": thresholds, "ucbs": ucbs, "centers": centers}
-        else:
-            raise ValueError(method)
-        trials.append({"trial": t, "calibration": info, "routes": make_routes(test_rows, method, info)})
-    return {
-        "method": method,
-        "experiment": args.experiment,
-        "epsilon": args.epsilon,
-        "alpha": args.alpha,
-        "pi": args.pi,
-        "cal_size": args.cal_size,
-        "trials": trials,
-    }
+    if router == "g_pac":
+        if groups is None:
+            raise ValueError("g_pac needs group labels")
+        rows: dict[str, tuple[list[float], list[int]]] = {g: ([], []) for g in groups}
+        for g, u, loss in zip(task["group"], us, losses):
+            rows[g][0].append(u)
+            rows[g][1].append(loss)
+        return {
+            g: threshold_rule(paper_threshold(rows[g][0], rows[g][1], eps, alpha, random.Random(f"{seed}|{g}")))
+            for g in groups
+        }
+    if router == "vanilla_pac":
+        rule = threshold_rule(paper_threshold(us, losses, eps, alpha, random.Random(f"{seed}|all")))
+        return {g: rule for g in keys}
+    if router in ("c_pac", "c_pac_joint"):
+        rule = clustered_rule(us, losses, eps, alpha, random.Random(f"{seed}|cpac"), joint=(router == "c_pac_joint"))
+        return {g: rule for g in keys}
+    raise ValueError(f"unknown router {router!r}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data", default="data/synthetic_reasoning_traces.csv")
-    parser.add_argument("--output-dir", default="outputs")
-    parser.add_argument("--experiment", default="synthetic_known_groups")
-    parser.add_argument("--methods", default="pac,g_pac,c_pac")
-    parser.add_argument("--epsilon", type=float, default=0.08)
-    parser.add_argument("--alpha", type=float, default=0.05)
-    parser.add_argument("--pi", type=float, default=0.5)
-    parser.add_argument("--cal-size", type=int, default=500)
-    parser.add_argument("--trials", type=int, default=40)
-    parser.add_argument("--clusters", type=int, default=3)
-    parser.add_argument("--seed", type=int, default=22790)
+    parser.add_argument("--router", required=True, choices=["g_pac", "vanilla_pac", "c_pac", "c_pac_joint"])
+    parser.add_argument("--request", required=True)
+    parser.add_argument("--response", required=True)
     args = parser.parse_args()
-
-    rows = read_traces(Path(args.data))
-    out_dir = Path(args.output_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for method in [m.strip() for m in args.methods.split(",") if m.strip()]:
-        artifact = run_method(rows, method, args)
-        with (out_dir / f"{args.experiment}_{method}.json").open("w") as f:
-            json.dump(artifact, f, indent=2)
+    with open(args.request) as f:
+        request = json.load(f)
+    alpha = float(request["alpha"])
+    out = {"tasks": {task["task_id"]: route_task(args.router, task, alpha) for task in request["tasks"]}}
+    with open(args.response, "w") as f:
+        json.dump(out, f)
 
 
 if __name__ == "__main__":

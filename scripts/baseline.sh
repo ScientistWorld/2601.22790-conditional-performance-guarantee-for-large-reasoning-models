@@ -1,16 +1,8 @@
 #!/bin/bash
-# Run the marginal PAC baseline from the paper.
+# Register the marginal PAC baseline (one threshold for every input).
 
 set -e
 
 cd /home/user
 
-python baseline/pac.py \
-  --data data/synthetic_reasoning_traces.csv \
-  --output-dir outputs \
-  --experiment synthetic_known_groups \
-  --epsilon 0.05 \
-  --alpha 0.05 \
-  --pi 0.5 \
-  --cal-size 500 \
-  --trials 40
+bash scripts/register_router.sh vanilla_pac known_groups,learned_groups python3 baseline/pac.py

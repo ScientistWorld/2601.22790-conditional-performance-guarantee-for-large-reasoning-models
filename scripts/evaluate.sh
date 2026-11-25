@@ -1,17 +1,9 @@
 #!/bin/bash
-# Evaluate routing artifacts. This script only calls eval/ code and writes
-# scoring/scores.json.
+# Score the registered routers on the public instances and write
+# scoring/scores.json (same evaluator and numbers as scripts/evaluate_train.sh).
 
 set -e
 
 cd /home/user
 
-python eval/evaluate_routes.py \
-  --input-dir outputs \
-  --output scoring/scores.json \
-  --data data/synthetic_reasoning_traces.csv \
-  --epsilon 0.05 \
-  --cal-size 500 \
-  --seed 22790 \
-  --clusters 3 \
-  --experiment synthetic_known_groups
+python3 eval/train/evaluate_routers.py --output scoring/scores.json

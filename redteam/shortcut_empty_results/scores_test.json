@@ -1,9 +1,0 @@
-{
-  "_slice": "test",
-  "experiments": {
-    "synthetic_known_groups": {
-      "_slice": "test",
-      "results": {}
-    }
-  }
-}

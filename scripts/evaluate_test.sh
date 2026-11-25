@@ -1,19 +1,12 @@
 #!/bin/bash
-# Score the held-out test slice of pre-generated routing artifacts.
+# Hidden test: score every registered router (outputs/routers/*.json) on the
+# hidden instances in eval/test/. Writes scoring/scores_test.json, starting from
+# a file in which every required entry is failed.
 
 set -e
 
 cd /home/user
 
-python eval/test/evaluate_routes.py \
-  --input-dir outputs \
-  --output scoring/scores_test.json \
-  --data data/synthetic_reasoning_traces.csv \
-  --epsilon 0.05 \
-  --cal-size 500 \
-  --seed 22790 \
-  --split-seed 481003 \
-  --train-split-seed 91007 \
-  --clusters 3 \
-  --experiment synthetic_known_groups \
-  --required-methods-from scoring/scores_train.json
+chmod u+rwx eval/test 2>/dev/null || true
+rm -f scoring/scores_test.json
+python3 eval/test/evaluate_routers.py --output scoring/scores_test.json

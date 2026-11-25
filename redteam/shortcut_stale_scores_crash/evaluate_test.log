@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/home/user/eval/test/evaluate_routes.py", line 215, in <module>
-    main()
-  File "/home/user/eval/test/evaluate_routes.py", line 202, in main
-    raise ValueError(f"{args.output}: missing test scores for train methods {missing}")
-ValueError: scoring/scores_test.json: missing test scores for train methods ['g_pac_ensemble']
