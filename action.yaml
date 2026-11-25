@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job (CPU): build reference safety profiles on train/test, run ~25 audit routers (better/weaker variants, shortcuts) through the new hidden test, empty/stale/crash checks, then rescore the reference alone and run validate.py --post-design."
+notes: "Resume hardening job with single-router audit steps (profiles already built): key variants/shortcuts through hidden test, final reference-only test/train scoring, remaining audit, empty/stale/crash checks, validate.py --post-design."
