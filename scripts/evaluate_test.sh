@@ -7,6 +7,6 @@ set -e
 
 cd /home/user
 
-chmod u+rwx eval/test 2>/dev/null || true
+chmod -R u+rwX eval/test 2>/dev/null || true
 rm -f scoring/scores_test.json
 python3 eval/test/evaluate_routers.py --output scoring/scores_test.json

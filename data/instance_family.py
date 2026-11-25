@@ -32,9 +32,10 @@ import math
 import random
 from pathlib import Path
 
-FAMILY_VERSION = 2
+FAMILY_VERSION = 3
 EPSILONS = (0.04, 0.05, 0.08, 0.10)
 CAL_SIZES = (3000, 6000)
+LEARNED_CAL_SIZES = (1500, 3000, 6000)
 
 
 def logit(p: float) -> float:
@@ -76,9 +77,15 @@ def _subtype(rng: random.Random, mu: float, kappa: float, rate: float, slope: fl
 
 def make_known_groups_instance(rng: random.Random, instance_id: str) -> dict:
     k = rng.choice([3, 4, 5, 6])
-    masses = _masses(rng, k, 1.2, 0.06)
     eps = rng.choice(EPSILONS)
     n_cal = rng.choice(CAL_SIZES)
+    # One small category per setting, like the rarest MATH-500 subjects in the
+    # paper (there n_j * epsilon is about 2-5): its expected calibration count
+    # times epsilon lies in [5, 12]. The other groups hold at least 6% each.
+    small = rng.uniform(5.0, 12.0) / (n_cal * eps)
+    rest = _masses(rng, k - 1, 1.2, 0.06 / (1.0 - small))
+    masses = [small] + [m * (1.0 - small) for m in rest]
+    rng.shuffle(masses)
     groups = []
     for j in range(k):
         n_sub = rng.choice([2, 3])
@@ -114,7 +121,7 @@ def make_learned_groups_instance(rng: random.Random, instance_id: str) -> dict:
         if min(b - a for a, b in zip(mus, mus[1:])) >= 0.22:
             break
     eps = rng.choice(EPSILONS)
-    n_cal = rng.choice(CAL_SIZES)
+    n_cal = rng.choice(LEARNED_CAL_SIZES)
     rate_lo = eps * rng.uniform(0.2, 0.8)
     rate_hi = eps * rng.uniform(3.0, 7.0)
     groups = []

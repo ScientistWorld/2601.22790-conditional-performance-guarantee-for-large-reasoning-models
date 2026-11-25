@@ -5,7 +5,8 @@
   "mean_gap_tolerance": 0.0001,
   "safety_gate": {
     "kappa": 3.5,
-    "tau": 0.003
+    "tau": 0.003,
+    "violation_slack": 0.01
   },
   "replay_trials": 6,
   "call_timeout_seconds": 900,

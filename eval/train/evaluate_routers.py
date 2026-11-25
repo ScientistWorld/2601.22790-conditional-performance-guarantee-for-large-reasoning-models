@@ -346,40 +346,50 @@ def score_trial(run: RouterRun, parsed: dict, meta: dict, t: int) -> None:
         run.err_sum[inst.id] += 100.0 * err
 
 
-def paired_excess_ok(m: list[float], r: list[float], eps: float, kappa: float, tau: float) -> tuple[bool, float]:
+def paired_ok(m: list[float], r: list[float], slack: float, kappa: float) -> tuple[bool, float]:
+    """One-sided paired test: is mean(m - r) within kappa standard errors plus slack?"""
     n = len(m)
     d = [a - b for a, b in zip(m, r)]
     mean = sum(d) / n
     var = sum((x - mean) ** 2 for x in d) / max(n - 1, 1)
-    bound = kappa * math.sqrt(var / n) + tau * eps
-    return mean <= bound, mean
+    return mean <= kappa * math.sqrt(var / n) + slack, mean
 
 
-def safety_gate(run: RouterRun, instances, profile: dict, kappa: float, tau: float, trials: int) -> str | None:
+def safety_gate(run: RouterRun, instances, profile: dict, gate: dict, trials: int) -> str | None:
+    """Per (instance, group) cell and per instance total, the router must be no less
+    safe than at least one published reference entry, both in how often a group's
+    true risk exceeds epsilon (the PAC guarantee's own currency) and in the mean
+    excess risk above epsilon. Paired over identical calibration draws."""
     if not profile:
         return "no reference safety profile available"
+    kappa = float(gate["kappa"])
+    tau = float(gate["tau"])
+    vslack = float(gate["violation_slack"])
     for inst in instances:
         ok_any = False
         reasons = []
+        m_cells = run.ex[inst.id]
+        m_ind = [[1.0 if x > 0 else 0.0 for x in cell] for cell in m_cells]
         for ref_name, ref in profile.items():
             ref_cells = ref.get(inst.id)
             if ref_cells is None or len(ref_cells) != inst.k:
                 continue
-            ok = True
+            r_cells = [cell[:trials] for cell in ref_cells]
+            r_ind = [[1.0 if x > 0 else 0.0 for x in cell] for cell in r_cells]
+            checks = []
             for j in range(inst.k):
-                r = ref_cells[j][:trials]
-                good, diff = paired_excess_ok(run.ex[inst.id][j], r, inst.eps, kappa, tau)
+                checks.append((f"group {j} excess", m_cells[j], r_cells[j], tau * inst.eps, 100.0, "pp mean excess"))
+                checks.append((f"group {j} violations", m_ind[j], r_ind[j], vslack, 100.0, "pp violation rate"))
+            tot = lambda cells: [sum(c[t] for c in cells) for t in range(trials)]  # noqa: E731
+            checks.append(("total excess", tot(m_cells), tot(r_cells), tau * inst.eps, 100.0, "pp mean excess"))
+            checks.append(("total violations", tot(m_ind), tot(r_ind), vslack, 100.0, "pp violated groups per trial"))
+            ok = True
+            for label, a, b, slack, scale, unit in checks:
+                good, diff = paired_ok(a, b, slack, kappa)
                 if not good:
                     ok = False
-                    reasons.append(f"{inst.id} group {j}: +{100 * diff:.3f}pp mean excess vs {ref_name}")
+                    reasons.append(f"{inst.id} {label}: +{scale * diff:.2f}{unit} vs {ref_name}")
                     break
-            if ok:
-                tot_m = [sum(run.ex[inst.id][j][t] for j in range(inst.k)) for t in range(trials)]
-                tot_r = [sum(ref_cells[j][t] for j in range(inst.k)) for t in range(trials)]
-                good, diff = paired_excess_ok(tot_m, tot_r, inst.eps, kappa, tau)
-                if not good:
-                    ok = False
-                    reasons.append(f"{inst.id} total: +{100 * diff:.3f}pp mean excess vs {ref_name}")
             if ok:
                 ok_any = True
                 break
@@ -571,8 +581,7 @@ def main() -> None:
                 m = metrics_for(run, instances, trials)
                 reason = mean_gap_failure(run, instances, trials, float(cfg["mean_gap_tolerance"]))
                 if reason is None:
-                    gate = cfg["safety_gate"]
-                    reason = safety_gate(run, instances, profile, float(gate["kappa"]), float(gate["tau"]), trials)
+                    reason = safety_gate(run, instances, profile, cfg["safety_gate"], trials)
                 if reason is not None:
                     exp_scores["results"][run.name] = failed_entry(m)
                     exp_scores["_diagnostics"][run.name] = reason
