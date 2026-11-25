@@ -28,6 +28,7 @@
       ],
       "required_entries": [
         "c_pac",
+        "c_pac_joint",
         "vanilla_pac"
       ]
     }

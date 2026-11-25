@@ -5,10 +5,9 @@ set -e
 
 cd /home/user
 
-if [ -f tmp/audit/job.sh ]; then
-  # Hardening iteration only (tmp/ is not shipped): build the reference safety
-  # profiles, run the audit routers, then rescore the reference alone.
-  bash tmp/audit/job.sh
+if [ -f tmp/audit/job2.sh ]; then
+  # Hardening iteration only (tmp/ is not shipped): final resumable rescoring.
+  bash tmp/audit/job2.sh
   exit 0
 fi
 

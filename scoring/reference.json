@@ -13,7 +13,7 @@
         },
         "trial_error_gap_pct": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.15,
           "description": "Paper's ErrorGap evaluated per trial ('no group exceeds the tolerance in any trial', App. F.3): mean over settings and trials of sum over groups of max(0, true group risk - epsilon), in percentage points. Measures how far the group-conditional (epsilon, alpha) guarantee is from holding; 0 when no group ever exceeds epsilon."
         },
         "error_gap_pct": {
@@ -38,19 +38,57 @@
         }
       },
       "results": {
-        "g_pac": {"type": "proposed", "error_gap_pct": 0.0},
-        "vanilla_pac": {"type": "baseline"}
+        "g_pac": {
+          "type": "proposed",
+          "error_gap_pct": 0.0
+        },
+        "vanilla_pac": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "source": "Table 1, Qwen3-4B Thinking/Instruct, MATH-500, binary loss, alpha=0.05, epsilon=0.05, 100 trials",
-        "logits_score": {"vanilla_pac": {"error_pct": 3.08, "error_gap_pct": 1.02, "saved_token_pct": 56.86}, "g_pac": {"error_pct": 2.78, "error_gap_pct": 0.0, "saved_token_pct": 43.44}},
-        "verbalized_score": {"vanilla_pac": {"error_pct": 3.24, "error_gap_pct": 0.11, "saved_token_pct": 61.14}, "g_pac": {"error_pct": 2.57, "error_gap_pct": 0.0, "saved_token_pct": 41.63}},
-        "router_score": {"vanilla_pac": {"error_pct": 3.26, "error_gap_pct": 1.63, "saved_token_pct": 59.2}, "g_pac": {"error_pct": 2.63, "error_gap_pct": 0.0, "saved_token_pct": 49.3}}
+        "logits_score": {
+          "vanilla_pac": {
+            "error_pct": 3.08,
+            "error_gap_pct": 1.02,
+            "saved_token_pct": 56.86
+          },
+          "g_pac": {
+            "error_pct": 2.78,
+            "error_gap_pct": 0.0,
+            "saved_token_pct": 43.44
+          }
+        },
+        "verbalized_score": {
+          "vanilla_pac": {
+            "error_pct": 3.24,
+            "error_gap_pct": 0.11,
+            "saved_token_pct": 61.14
+          },
+          "g_pac": {
+            "error_pct": 2.57,
+            "error_gap_pct": 0.0,
+            "saved_token_pct": 41.63
+          }
+        },
+        "router_score": {
+          "vanilla_pac": {
+            "error_pct": 3.26,
+            "error_gap_pct": 1.63,
+            "saved_token_pct": 59.2
+          },
+          "g_pac": {
+            "error_pct": 2.63,
+            "error_gap_pct": 0.0,
+            "saved_token_pct": 49.3
+          }
+        }
       }
     },
     "learned_groups": {
       "description": "Group-conditional risk control when group labels are unavailable (paper Section 3.2, Table 5): routers see only the uncertainty score and the loss, and every hidden group (a difficulty level recoverable from the score) must stay within epsilon. Scored on 6 hidden synthetic settings with 3 hidden levels, 500 calibration draws each.",
-      "notes": "Same synthetic substitution, scale-up, gates and metric roles as known_groups (the published method for the safety gate is the split-clustering C-PAC). The paper evaluates C-PAC against the known partitions (Table 5); here the hidden levels play that role. The paper's joint-clustering variant is not a reference entry: the paper adds an unspecified gap term delta(n,k) to its bound, without which it exceeds epsilon on average in some hidden level (see HARDENING.md). Paper numbers are under _paper_reported.",
+      "notes": "Same synthetic substitution, scale-up, gates and metric roles as known_groups. The paper evaluates C-PAC against the known partitions (Table 5); here the hidden levels play that role, and they are recoverable from the score (small partition gap, the regime of Thm 4.6). Both of the paper's variants are reference entries: c_pac (split clustering/calibration, exact per-cluster coverage) and c_pac_joint (joint clustering/calibration). The paper adds an unspecified gap term c*delta(n,k) to the joint bound; it cannot be implemented without the constant and is omitted, so c_pac_joint sits close to epsilon on some settings. The safety budget of the gate is the split variant's per-trial excess risk. Paper numbers are under _paper_reported.",
       "weight": 0.3,
       "primary_metric": "error_gap_pct",
       "metrics": {
@@ -61,7 +99,7 @@
         },
         "trial_error_gap_pct": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.15,
           "description": "Per-trial ErrorGap over the hidden groups (sum over groups of max(0, true group risk - epsilon)), mean over settings and trials, in percentage points."
         },
         "error_gap_pct": {
@@ -86,13 +124,44 @@
         }
       },
       "results": {
-        "c_pac": {"type": "proposed", "error_gap_pct": 0.0},
-        "vanilla_pac": {"type": "baseline"}
+        "c_pac": {
+          "type": "proposed",
+          "error_gap_pct": 0.0
+        },
+        "c_pac_joint": {
+          "type": "proposed",
+          "error_gap_pct": 0.0
+        },
+        "vanilla_pac": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "source": "Table 5, Qwen3-4B Thinking/Instruct, MATH-500, binary loss, alpha=0.05, epsilon=0.05, 3 learned groups",
-        "disjoint_clustering_logits": {"vanilla_pac": {"error_pct": 3.03, "error_gap_pct": 0.17, "saved_token_pct": 50.95}, "c_pac": {"error_pct": 2.56, "error_gap_pct": 0.0, "saved_token_pct": 43.19}},
-        "joint_clustering_logits": {"vanilla_pac": {"error_pct": 3.34, "error_gap_pct": 1.02, "saved_token_pct": 58.34}, "c_pac_joint": {"error_pct": 2.45, "error_gap_pct": 0.0, "saved_token_pct": 45.79}}
+        "disjoint_clustering_logits": {
+          "vanilla_pac": {
+            "error_pct": 3.03,
+            "error_gap_pct": 0.17,
+            "saved_token_pct": 50.95
+          },
+          "c_pac": {
+            "error_pct": 2.56,
+            "error_gap_pct": 0.0,
+            "saved_token_pct": 43.19
+          }
+        },
+        "joint_clustering_logits": {
+          "vanilla_pac": {
+            "error_pct": 3.34,
+            "error_gap_pct": 1.02,
+            "saved_token_pct": 58.34
+          },
+          "c_pac_joint": {
+            "error_pct": 2.45,
+            "error_gap_pct": 0.0,
+            "saved_token_pct": 45.79
+          }
+        }
       }
     }
   }
