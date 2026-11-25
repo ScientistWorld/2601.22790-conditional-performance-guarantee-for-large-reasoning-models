@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Resume hardening job with single-router audit steps (profiles already built): key variants/shortcuts through hidden test, final reference-only test/train scoring, remaining audit, empty/stale/crash checks, validate.py --post-design."
+notes: "Final reference-only rescoring (resumable): register routers incl. c_pac_joint, evaluate_test.sh alone, evaluate_train.sh (+scores.json), validate.py --post-design."

@@ -331,6 +331,14 @@
           "violation_rate_pct": 11.566666666666666,
           "run_failed": 0.0
         },
+        "c_pac_joint": {
+          "saved_token_pct": -100.0,
+          "trial_error_gap_pct": 100.0,
+          "error_gap_pct": 0.044229292701563935,
+          "error_pct": 5.695966680702164,
+          "violation_rate_pct": 12.944444444444445,
+          "run_failed": 1.0
+        },
         "vanilla_pac": {
           "saved_token_pct": -100.0,
           "trial_error_gap_pct": 100.0,
@@ -342,6 +350,7 @@
       },
       "_diagnostics": {
         "c_pac": "ok",
+        "c_pac_joint": "paper ErrorGap criterion violated on train_lg_04: 0.265pp",
         "vanilla_pac": "paper ErrorGap criterion violated on train_lg_00: 10.554pp"
       },
       "_per_instance": {
@@ -433,6 +442,98 @@
             "group_violation_rate_pct": [
               0.0,
               32.4,
+              6.0
+            ]
+          }
+        },
+        "c_pac_joint": {
+          "train_lg_00": {
+            "epsilon": 0.1,
+            "saved_token_pct": 46.2755,
+            "trial_error_gap_pct": 0.1079,
+            "group_mean_risk_pct": [
+              6.4372,
+              9.101,
+              8.8738
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              13.6,
+              8.0
+            ]
+          },
+          "train_lg_01": {
+            "epsilon": 0.08,
+            "saved_token_pct": 53.1358,
+            "trial_error_gap_pct": 0.2988,
+            "group_mean_risk_pct": [
+              2.4442,
+              7.4892,
+              6.0501
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              33.4,
+              4.2
+            ]
+          },
+          "train_lg_02": {
+            "epsilon": 0.04,
+            "saved_token_pct": 42.813,
+            "trial_error_gap_pct": 0.1075,
+            "group_mean_risk_pct": [
+              2.6996,
+              3.566,
+              3.083
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              21.4,
+              10.0
+            ]
+          },
+          "train_lg_03": {
+            "epsilon": 0.08,
+            "saved_token_pct": 58.6784,
+            "trial_error_gap_pct": 0.2932,
+            "group_mean_risk_pct": [
+              6.4788,
+              7.3349,
+              5.1751
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              28.6,
+              3.8
+            ]
+          },
+          "train_lg_04": {
+            "epsilon": 0.1,
+            "saved_token_pct": 42.2702,
+            "trial_error_gap_pct": 0.6442,
+            "group_mean_risk_pct": [
+              6.3356,
+              10.2654,
+              8.3133
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              55.8,
+              1.6
+            ]
+          },
+          "train_lg_05": {
+            "epsilon": 0.04,
+            "saved_token_pct": 27.37,
+            "trial_error_gap_pct": 0.3215,
+            "group_mean_risk_pct": [
+              1.8647,
+              3.9205,
+              3.3552
+            ],
+            "group_violation_rate_pct": [
+              0.0,
+              46.6,
               6.0
             ]
           }

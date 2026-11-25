@@ -37,6 +37,14 @@
           "violation_rate_pct": 10.644444444444444,
           "run_failed": 0.0
         },
+        "c_pac_joint": {
+          "saved_token_pct": 58.77085787704149,
+          "trial_error_gap_pct": 0.18182244708362114,
+          "error_gap_pct": 0.0,
+          "error_pct": 5.035249291210858,
+          "violation_rate_pct": 10.533333333333333,
+          "run_failed": 0.0
+        },
         "vanilla_pac": {
           "saved_token_pct": -100.0,
           "trial_error_gap_pct": 100.0,
@@ -48,6 +56,7 @@
       },
       "_diagnostics": {
         "c_pac": "ok",
+        "c_pac_joint": "ok",
         "vanilla_pac": "paper ErrorGap criterion violated on test_lg_00: 6.014pp"
       }
     }
