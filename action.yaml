@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final reference-only rescoring (resumable): register routers incl. c_pac_joint, evaluate_test.sh alone, evaluate_train.sh (+scores.json), validate.py --post-design."
+notes: "Test rebuilt: routers run on hidden calibration draws, exact true group risk, gates (ErrorGap=0, no less safe than published method per group, deterministic); better variants score higher, red-team shortcuts closed; see HARDENING.md."

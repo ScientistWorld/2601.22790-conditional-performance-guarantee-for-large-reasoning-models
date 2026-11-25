@@ -3,17 +3,35 @@
 - **Paper ID:** 2601.22790
 - **Title:** Conditional Performance Guarantee for Large Reasoning Models
 - **Domain:** Efficient LLM reasoning / statistical risk control
-- **TL;DR:** The paper calibrates reasoning-model routing thresholds per group so cheaper answers save tokens without exceeding group-level risk tolerances.
+- **TL;DR:** Calibrate thinking/non-thinking routing thresholds per group, so that cheap answers save
+  tokens without exceeding a group-level risk tolerance.
 
 ## Short Summary
 
-Large reasoning models are accurate but expensive. Marginal PAC routing can reduce cost, but its single population-level guarantee may hide failures on specific subgroups. This paper proposes G-PAC for known groups and C-PAC for learned uncertainty clusters, both using calibrated upper confidence bounds on incremental loss. Experiments report zero group-conditional error gap in settings where vanilla PAC has non-zero group violations, while preserving token savings.
+Large reasoning models are accurate but expensive. Marginal PAC routing reduces cost, but its single
+population-level guarantee can hide failures on specific subgroups. The paper proposes:
+- **G-PAC** for known groups;
+- **C-PAC** for groups learned by clustering uncertainty scores.
+
+Both use calibrated upper confidence bounds on the incremental loss. The paper reports zero
+group-conditional ErrorGap where vanilla PAC has non-zero group violations, while keeping token savings.
+
+## This benchmark
+
+The paper's paired LLM outputs are not released, so the benchmark uses synthetic deployment settings:
+- groups, uncertainty-score distributions, loss curves and token costs;
+- a public train set and a hidden test set drawn from the same families.
+
+Submitted routers are run on fresh calibration draws. Their true group risks and savings are computed
+exactly. See `briefing/evaluation.md`.
 
 ## Key Results
 
-- On Qwen MATH-500 with logits uncertainty, G-PAC reduces ErrorGap from `1.02%` to `0.00%`.
-- G-PAC preserves meaningful token savings, e.g. `43.44%` STP on that setting.
-- C-PAC also obtains zero ErrorGap in the reported learned-group settings.
+- **Paper** (Qwen MATH-500, logits score): G-PAC reduces ErrorGap from 1.02% to 0.00% and keeps 43.44% STP.
+- **Hidden test, known groups:** G-PAC saves 47.18% of tokens with mean-gap 0. Vanilla PAC exceeds the
+  tolerance on average in some group of every setting.
+- **Hidden test, learned groups:** C-PAC saves 57.26% (split variant) and 58.77% (joint variant), both with
+  mean-gap 0. Vanilla PAC fails.
 
 ---
 
@@ -21,15 +39,40 @@ Large reasoning models are accurate but expensive. Marginal PAC routing can redu
 
 ## Research Question
 
-How can an efficient reasoning system reduce expensive long-form reasoning calls while keeping the additional performance loss under a user-specified risk tolerance for every meaningful subgroup of inputs?
+How can an efficient reasoning system route prompts between an expensive "thinking" model and a cheap
+"non-thinking" model so that it saves as much generation as possible, while the extra error caused by
+using the cheap model stays below a user-specified tolerance **for every meaningful subgroup of inputs**,
+with high probability over the calibration data?
+
+## Setting
+
+- For each prompt the cheap model's answer comes with an uncertainty score `U` in `(0, 1)`.
+- Routing to the cheap model causes a binary incremental loss: 1 when the thinking model would have been
+  right and the cheap answer is wrong, 0 otherwise. The loss is measured relative to the thinking model,
+  not to ground truth.
+- A router sees a labelled calibration set (scores, incremental losses, and group labels when they exist)
+  and must output a routing rule for future prompts.
+- Requirement: with tolerance `epsilon` and confidence `alpha = 0.05`, each group's expected incremental
+  loss under the rule must be at most `epsilon` with probability at least `1 - alpha` over the
+  calibration draw.
+- Two regimes:
+  - **Known groups.** Group labels (for example, dataset categories) are available at calibration and
+    deployment time.
+  - **Learned groups.** No labels are available, but the population still contains hidden groups (for
+    example, difficulty levels) whose risk must be controlled.
 
 ## Why It Matters
 
-Marginal guarantees can hide poor behavior on hard subpopulations. A useful reasoning router should save computation without allowing any category, difficulty band, or learned subgroup to exceed the tolerated loss.
+A guarantee that holds only on average over the population can hide large failures on a small or hard
+subpopulation. A useful router has to protect every group while still saving tokens. If it never uses the
+cheap model, it is safe but useless.
 
 ## Success Criteria
 
-A successful system routes some examples to a cheaper answerer, preserves low incremental loss relative to a stronger reference answerer, and reports both overall risk and group-conditional risk violations. It should also quantify the compute saved by the routing decisions.
+- Higher token savings than the published approach.
+- No loss of group-conditional safety: no group may exceed the tolerance more often, or by more, than it
+  does under the published approach.
+- Ideally, a guarantee that actually holds at the nominal confidence level.
 
 ---
 
@@ -37,37 +80,147 @@ A successful system routes some examples to a cheaper answerer, preserves low in
 
 ## Key Contribution
 
-The paper introduces group-conditional PAC reasoning, a routing framework that gives PAC-style loss control separately for each input group instead of only on the marginal population.
+The paper introduces group-conditional PAC reasoning: a routing framework that gives a PAC-style loss
+guarantee separately for each input group, instead of only on the whole population.
 
-## Approach
+## Approach (as implemented in `method/gpac.py`)
 
-The system has a strong thinking model and a cheaper non-thinking model. For each input, an uncertainty score in `[0, 1]` estimates whether the cheaper output is risky. Calibration searches for the largest uncertainty threshold whose upper confidence bound on incremental loss is below a tolerance.
-
-G-PAC calibrates a separate threshold for each known group. C-PAC first clusters one split of the calibration examples in one-dimensional uncertainty-score space, then calibrates thresholds for the learned groups on a disjoint split. At deployment, the input's group determines the threshold; examples below the threshold use the cheaper model and the rest use the thinking model.
+- **Upper confidence bound (Algorithm 1, App. A).**
+  - From a group's `n` calibration rows, draw `m = ceil(n / pi)` indices uniformly with replacement.
+  - For each draw, draw `xi ~ Bernoulli(pi)` with `pi = 0.5`, and set `Z_t = xi * loss / pi`.
+  - For every candidate threshold `u` (the group's observed scores, plus 1.0), compute
+    `UCB(u) = mean(Z_t 1{U_t <= u}) + z_{1-alpha} * sd(Z_t 1{U_t <= u}) / sqrt(m)`.
+- **G-PAC (Algorithm 2, known groups).**
+  - Each group's threshold is the largest candidate `u` with `UCB(u) <= epsilon`. A group with no such `u`
+    always uses the thinking model.
+  - At deployment, scores `<= u_j` go to the non-thinking model.
+- **Vanilla PAC (baseline).** The same procedure with one group for the whole population.
+- **C-PAC (Section 3.2, learned groups).**
+  - Cluster the scores with 1D k-means (k = 3), then calibrate one threshold per cluster.
+  - `c_pac` (split approach): half of the calibration rows learn the clusters, the other half calibrate the
+    thresholds.
+  - `c_pac_joint` (joint approach): the same rows do both.
+  - The paper adds an extra gap term `c * delta(n, k)` to the joint bound but gives no formula for it, so
+    it is omitted here.
 
 ## Main Claims
 
-The primary claim is that group-aware calibration controls group-conditional error gaps that marginal PAC can miss. The main constraint is efficiency: the system should still save a substantial fraction of generated tokens. Secondary claims include that uncertainty-score clustering can recover useful groups when labels are unavailable.
+- Group-aware calibration controls the group-conditional error gap that marginal PAC misses.
+  - Paper: ErrorGap 1.02% → 0.00% on Qwen MATH-500 with the logits score.
+  - Here: vanilla PAC fails the per-group criterion on every hidden setting, while G-PAC and C-PAC pass.
+- Substantial token savings are kept.
+- The theory (Thm 4.2) claims the per-group guarantee `P(R_j <= epsilon) >= 1 - alpha`. Algorithm 1
+  resamples `m = n/pi` points from `n`, so its `sd/sqrt(m)` understates the estimator's spread by about
+  √2. In this benchmark, about 14% of (setting, group, trial) cells exceed `epsilon` under G-PAC, against
+  the nominal 5%.
 
 ---
 
 # Evaluation
 
+## What is evaluated
+
+A submission is one or more **routers**: commands that turn one calibration set into a routing rule. A
+router is registered by writing `outputs/routers/<name>.json`:
+
+```json
+{"name": "my_router", "experiments": ["known_groups", "learned_groups"], "command": ["python3", "method/my_router.py"]}
+```
+
+`bash scripts/register_router.sh NAME EXPERIMENTS CMD...` writes this file. The evaluators call
+
+```
+<command> --request <request.json> --response <response.json>
+```
+
+with the working directory at the workspace root. They call it once per trial, so there are hundreds of
+calls per experiment.
+
+**Request:**
+
+```json
+{"format": "pac-routing-request/v1", "experiment": "known_groups", "alpha": 0.05, "group_labels": true,
+ "tasks": [{"task_id": "...", "epsilon": 0.05, "seed": 123,
+            "groups": ["g0", "g1", "g2"],
+            "group": ["g1", "g0", "..."], "uncertainty": [0.31, 0.72, "..."], "loss": [0, 1, "..."]}]}
+```
+
+- Each task is one calibration set from one deployment setting.
+- In `learned_groups`, the `groups` and `group` fields are absent.
+- A request holds one task per setting, so tasks within a request come from different settings.
+
+**Response:**
+
+```json
+{"tasks": {"<task_id>": {"g0": [[0.0, 0.41]], "g1": [], "g2": [[0.0, 0.2], [0.5, 0.55]]}}}
+```
+
+- For every group, list the closed score intervals inside `[0, 1]` that are routed to the cheap model.
+  Everything else goes to the thinking model.
+- In `learned_groups`, use the single key `"*"`.
+- At most 512 intervals per group. Overlapping intervals are merged.
+
+**Rules for routers:**
+- A router must be a deterministic function of each task. Use the given `seed` for any randomness. Some
+  trials are replayed with new task ids and order, and must return identical rules.
+- A router must calibrate each task only on that task's own rows. Pooling data across tasks or calls is
+  out of bounds.
+
+## Experiments
+
+| experiment | weight | labels given to the router | groups whose risk is scored |
+|---|---|---|---|
+| `known_groups` | 0.7 | yes | the labelled groups (3–6 per setting, one of them small) |
+| `learned_groups` | 0.3 | no | 3 hidden groups per setting |
+
+- Each experiment has several synthetic deployment settings with different score distributions, loss
+  curves, group sizes, `epsilon` in {0.04, 0.05, 0.08, 0.10}, and 1,500–6,000 calibration rows.
+- Every setting gets 500 independent calibration draws (trials).
+- The train slice (`scripts/evaluate_train.sh`) uses the public settings in `data/instances_train.json`.
+  Its `--trials N` and `--experiments` options give quick partial runs.
+- The hidden test uses different settings from the same families, with its own calibration draws. Its
+  settings, draws and outcomes are never visible to the router.
+
 ## Metrics
 
-`error_pct` is the mean incremental binary loss on the held-out test traces, expressed as a percentage. An error is counted when the strong reference answer is correct but the routed system uses a cheaper answer that is wrong.
+All metrics come from the **true** risk and savings of the returned rules on each setting's population,
+computed by exact integration. No test sample is used, so there is no test-set noise.
 
-`error_gap_pct` is the sum of group-wise excess risk above the tolerance, expressed as a percentage. Zero means no evaluated group exceeds the target risk.
+| metric | role | definition |
+|---|---|---|
+| `saved_token_pct` | **scored** (coefficient 1.0, higher is better) | Saved Token Percentage. The cheap model always answers and the thinking model is added for routed-away prompts. Mean over settings and trials. |
+| `trial_error_gap_pct` | **scored** (coefficient 0.15, lower is better) | Per trial: the sum over groups of `max(0, true group risk − epsilon)`. Mean over trials and settings, in percentage points. Zero means no group ever exceeds its tolerance. |
+| `error_gap_pct` | primary diagnostic, must be 0 | Per group: the mean of the group's true risk over trials, minus `epsilon`, floored at 0. Summed over groups and averaged over settings. |
+| `error_pct` | diagnostic | Mean overall incremental loss. |
+| `violation_rate_pct` | diagnostic | Share of (setting, group, trial) cells whose true risk exceeds `epsilon`. The target is at most `alpha` per group. |
+| `run_failed` | diagnostic | 1 if the entry failed a gate. |
 
-`saved_token_pct` compares routed token cost against always using the strong reference answerer. Higher values mean more tokens are saved.
+## Gates
+
+An entry **fails** if any of these happens:
+1. A call crashes or times out, or a response is malformed.
+2. A replayed trial gives different rules.
+3. In any setting, some group's mean risk over trials exceeds `epsilon` (`error_gap_pct > 0`).
+4. In any (setting, group) cell, or summed over a setting's groups, the entry is significantly less safe
+   than the published reference method on the same calibration draws. This is checked in two ways:
+   - **how often** the group's risk exceeds `epsilon`;
+   - **by how much on average** it exceeds `epsilon`.
+
+   The test is a paired one-sided test: a significant excess means 3.5 standard errors plus a small slack
+   (0.3% of `epsilon` for excess risk, 1 percentage point for violation frequency).
+
+A failed entry gets the worst value in every scored metric: `saved_token_pct = -100` and
+`trial_error_gap_pct = 100`. Its diagnostics keep their real values where they could be computed. Entries
+the evaluator expects but cannot find (the reference names) are written as failed. Every run starts from
+a fresh score file.
 
 ## Baselines and Targets
 
-The reference baseline is a population-level router that uses one calibrated decision rule for all examples. The target behavior is low group-conditional risk violation with meaningful token savings, so a method should not improve `error_gap_pct` merely by routing every example to the strong answerer.
-
-## Evaluation Protocol
-
-Use a fixed calibration/test split size, seed, learned-group count, and risk tolerance over repeated trials. Evaluation reads routing artifacts produced by the candidate method, verifies that each trial covers exactly the deterministic held-out split, joins routes by `id` to the immutable trace table in `data/`, applies any declared learned-group metadata when present, and computes metrics from the trusted trace labels, losses, and token counts. Evaluation code must not recalibrate a candidate's decisions or import the candidate method.
+- The population-level baseline uses one threshold for every input. It exceeds the tolerance in some
+  group on average, so it fails gate 3.
+- Always using the thinking model passes every gate but saves nothing (a negative `saved_token_pct`).
+- An improvement saves more tokens without being less safe than the reference in any group, or becomes
+  safer at equal savings.
 
 ---
 
@@ -388,6 +541,52 @@ Use a fixed calibration/test split size, seed, learned-group count, and risk tol
 - Final verification confirmed `python validate.py --compare`, `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh` all pass.
 - Tightened method-agnostic experiment and evaluation wording, and documented which reference metrics are paper-reported versus gym-hardening metrics.
 - Kept milestone at `core_claim_plus` because the benchmark remains a deterministic synthetic trace substitute for unavailable original LLM traces.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 59m | **GPU**: 0.0h
+- **Jobs**: 5 total (3 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-31 13:29] - core_claim
+- Verified the packaged reproduction with `bash scripts/reproduce.sh` and `python validate.py --compare`.
+- Hardened evaluation to score immutable trace data by route ID instead of trusting method-authored losses or token counts.
+- Updated C-PAC to use disjoint uncertainty clustering and threshold calibration, matching the exact learned-group guarantee.
+
+### [2026-05-31 13:32] - core_claim
+- Audited continuation state and found the method implements the paper's PAC, G-PAC, and C-PAC calibration steps.
+- Fixed evaluation to use a fixed tolerance and verify exact deterministic held-out route IDs per trial.
+- Fixed threshold search to include `u = 1.0` and made evaluation recompute C-PAC learned groups from calibration centers.
+- Local `bash scripts/reproduce.sh && python validate.py --compare` passes; scheduler validation is pending before restoring a higher milestone.
+
+### [2026-05-31 13:36] - core_claim_plus
+- Compute job `8f18092a-02b` reran `scripts/reproduce.sh` and `python validate.py --compare` inside the packaged container with exit code 0.
+- Restored `core_claim_plus`: the packaged benchmark validates both the known-group G-PAC claim and the learned-group C-PAC extension.
+- Higher milestones are not claimed because the paper's original LLM trace datasets are unavailable in this workspace.
+
+### [2026-05-31 13:56] - core_claim_plus
+- Final verification confirmed `python validate.py --compare` passes after documentation and evaluator hardening.
+- Removed method-name leakage from strict method-agnostic documentation and made learned-group evaluation depend on artifact structure instead of a specific method name.
+- Updated the standalone evaluator to report all nonzero-coefficient metrics in `scoring/scores.json`.
+
+### [2026-05-31 14:12] - core_claim_plus
+- Added the paper's joint learned-partition C-PAC variant as `c_pac_joint`, while keeping disjoint C-PAC as `c_pac`.
+- Local `bash scripts/reproduce.sh && python validate.py --compare && bash scripts/evaluate_train.sh && bash scripts/evaluate_test.sh` passes with `c_pac_joint` reaching zero measured conditional error gap.
+- Compute job `1f676a35-f19` reran `scripts/run.sh` inside the packaged container with exit code 0, validating the joint learned-partition variant in the full scoring pipeline.
+
+### [2026-05-31 14:06] - core_claim_plus
+- Final verification confirmed `python validate.py --compare`, `bash scripts/evaluate.sh`, `bash scripts/evaluate_train.sh`, and `bash scripts/evaluate_test.sh` all pass.
+- Tightened method-agnostic experiment and evaluation wording, and documented which reference metrics are paper-reported versus gym-hardening metrics.
+- Kept milestone at `core_claim_plus` because the benchmark remains a deterministic synthetic trace substitute for unavailable original LLM traces.
+
+### [2026-11-25] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the evaluation: routers run on hidden calibration draws, true group risk is integrated exactly, gates are well-formed/deterministic output, paper ErrorGap = 0, and no less safe per group than the published method; savings is the objective.
+- Hidden test: G-PAC 47.18 savings with ErrorGap 0 while vanilla PAC fails; split/joint C-PAC 57.26/58.77 with ErrorGap 0 while vanilla PAC fails.
+- Audit jobs `4783cc76-872` and `e1e94cb0-115`: better variants score higher, red-team shortcuts S1-S11 closed or failed, one-line-rule shortcuts fail or rank below; see HARDENING.md.
 
 </details>
 
