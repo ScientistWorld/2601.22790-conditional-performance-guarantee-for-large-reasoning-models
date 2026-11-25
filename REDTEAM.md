@@ -1,3 +1,7 @@
+> **Note (iteration 11):** this audit describes the previous gym version (route artifacts joined to a public
+> trace table). The test was rebuilt in response; see `HARDENING.md` for the fixes and the re-run shortcuts.
+> The `redteam/` harness referenced below was removed because it targets the old interface.
+
 # Red-team audit: group-conditional PAC routing gym (paper 2601.22790)
 
 Every number below comes from one CPU job, `06c99670-30e`, which ran `redteam/run_all.sh`. Each run under

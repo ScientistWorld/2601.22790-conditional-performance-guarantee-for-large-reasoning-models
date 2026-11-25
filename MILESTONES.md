@@ -35,5 +35,10 @@
 - Tightened method-agnostic experiment and evaluation wording, and documented which reference metrics are paper-reported versus gym-hardening metrics.
 - Kept milestone at `core_claim_plus` because the benchmark remains a deterministic synthetic trace substitute for unavailable original LLM traces.
 
+### [2026-11-25] - core_claim_plus (hardening, iteration 11)
+- Rebuilt the evaluation: routers run on hidden calibration draws, true group risk is integrated exactly, gates are well-formed/deterministic output, paper ErrorGap = 0, and no less safe per group than the published method; savings is the objective.
+- Hidden test: G-PAC 47.18 savings with ErrorGap 0 while vanilla PAC fails; split/joint C-PAC 57.26/58.77 with ErrorGap 0 while vanilla PAC fails.
+- Audit jobs `4783cc76-872` and `e1e94cb0-115`: better variants score higher, red-team shortcuts S1-S11 closed or failed, one-line-rule shortcuts fail or rank below; see HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

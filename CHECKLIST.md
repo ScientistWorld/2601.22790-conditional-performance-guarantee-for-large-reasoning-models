@@ -2,38 +2,29 @@
 
 ## Briefing
 - [x] `briefing/problem.md` (method-agnostic)
-- [x] `briefing/evaluation.md` (method-agnostic)
+- [x] `briefing/evaluation.md` (method-agnostic; router interface, metrics, gates)
 - [x] `briefing/method.md`
 - [x] `briefing/overview.md`
 
 ## Scoring
-- [x] `scoring/reference.json` - paper's reported numbers
-- [x] Workspace validated via `python validate.py`
-- [x] `scoring/scores.json` - reproduced numbers
-- [x] `scoring/EXPERIMENTS.md`
-- [x] `scoring/TARGETS.md`
-- [x] `scoring/CONSTRAINTS.md`
-- [x] `scoring/DIRECTION.md`
+- [x] `scoring/reference.json`: paper numbers under `_paper_reported`; ErrorGap = 0 claims as results
+- [x] `scoring/scores.json`, `scores_train.json`, `scores_test.json` from reference-only runs
+- [x] `scoring/EXPERIMENTS.md`, `TARGETS.md`, `CONSTRAINTS.md`, `DIRECTION.md`
+- [x] `python validate.py --post-design` passes
 
 ## Code
-- [x] Evaluation code in `eval/`
-- [x] Method implementation in `method/`
-- [x] Baseline implementation in `baseline/`
+- [x] Evaluators in `eval/train/` and `eval/test/` (independent; no `method/` imports)
+- [x] Hidden settings, seeds and the reference safety profile only in `eval/test/`
+- [x] Method routers in `method/gpac.py`; baseline router in `baseline/pac.py`
 
 ## Scripts
-- [x] `scripts/evaluate.sh`
-- [x] `scripts/reproduce.sh`
-- [x] `scripts/download.sh`
-- [x] `scripts/baseline.sh`
+- [x] `scripts/download.sh` (regenerates the public instances; no external artifacts)
+- [x] `scripts/baseline.sh`, `scripts/method.sh`, `scripts/register_router.sh`
+- [x] `scripts/evaluate.sh`, `evaluate_train.sh`, `evaluate_test.sh` (no arguments)
+- [x] `scripts/reproduce.sh`, `scripts/run.sh` (end to end)
 
 ## Environment
-- [x] `environment/container.def` + `environment/setup.sh`
-
-## Data
-- [x] Dataset acquired or generated
-- [x] Pretrained models not required for trace benchmark
+- [x] `environment/container.def` + `environment/setup.sh` (standard library only)
 
 ## Milestones
-- [x] `method_runs` - executes end-to-end without errors
-- [x] `core_claim` - compute job confirms the central claim on the packaged benchmark
-- [x] `core_claim_plus` - compute job confirms known-group G-PAC and learned-group C-PAC on the packaged benchmark
+- [x] `core_claim_plus`: G-PAC (known groups) and C-PAC (learned groups) remove the group violations that vanilla PAC leaves, with substantial token savings, on the hidden test

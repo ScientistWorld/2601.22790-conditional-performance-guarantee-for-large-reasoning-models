@@ -1,15 +1,11 @@
 #!/bin/bash
-# Reproduce the reference end to end: routers, train scores, hidden-test scores.
+# Reproduce the reference end to end: register the routers, score them on the
+# public train instances (scores.json, scores_train.json) and on the hidden
+# test instances (scores_test.json), then validate the workspace.
 
 set -e
 
 cd /home/user
-
-if [ -f tmp/audit/job2.sh ]; then
-  # Hardening iteration only (tmp/ is not shipped): final resumable rescoring.
-  bash tmp/audit/job2.sh
-  exit 0
-fi
 
 bash scripts/reproduce.sh
 bash scripts/evaluate_train.sh
